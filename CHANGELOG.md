@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.3](https://github.com/hks2002/sage-assistant-web/compare/v3.0.2...v3.0.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* 🐛000 ([958baaa](https://github.com/hks2002/sage-assistant-web/commit/958baaadc34123cb325da861082be9f12d1512a1))
+* 🐛ccc ([3b77152](https://github.com/hks2002/sage-assistant-web/commit/3b7715210c1b455ef492d023b94686200a3d396b))
+
 ## [3.0.2](https://github.com/hks2002/sage-assistant-web/compare/v3.0.1...v3.0.2) (2026-12-18)
 
 
