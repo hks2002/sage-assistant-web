@@ -47,8 +47,6 @@ jobs:
       # Release please create a pull request to the 'master' branch
       - uses: googleapis/release-please-action@v5
         with:
-          # 用 PAT 而不是 GITHUB_TOKEN：GITHUB_TOKEN 触发的事件不会启动新的
-          # workflow run，导致 release 事件无法触发 Achieve-Build 工作流。
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           config-file: .release-please.json
           manifest-file: .release-please.manifest

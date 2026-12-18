@@ -1,6 +1,7 @@
 name: Achieve-Build
 
 on:
+  workflow_dispatch:
   release:
     types: [published]
 
