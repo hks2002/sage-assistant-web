@@ -1,9 +1,10 @@
 name: Achieve-Build
 
 on:
-  workflow_dispatch:
   release:
     types: [published]
+  push:
+    tags: ['v*']
 
 permissions:
   contents: write
@@ -34,9 +35,11 @@ jobs:
       - name: Package dist/spa
         run: |
           cd dist/spa
-          zip -r "../../sage-assistant-web.zip" .
+          zip -r "../../sage-assistant-web-${{ github.event.release.tag_name }}.zip" .
 
       - name: Upload to Release
         uses: softprops/action-gh-release@v3
         with:
-          files: sage-assistant-web.zip
+          tag_name: ${{ github.event.release.tag_name }}
+          files: sage-assistant-web-${{ github.event.release.tag_name }}.zip
+          overwrite_files: true
