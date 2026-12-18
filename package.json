@@ -3,6 +3,7 @@
   "version": "1.1.0",
   "private": true,
   "description": "An Assistant for Sage",
+  "license": "MIT",
   "author": "Robert Huang<r.huang@dedienne-aero.com><56649783@qq.com>",
   "type": "module",
   "scripts": {
