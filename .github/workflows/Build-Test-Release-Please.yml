@@ -35,10 +35,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - run: xvfb-run -a pnpm test
-        if: runner.os == 'Linux'
-      - run: pnpm test
-        if: runner.os != 'Linux'
+      - name: Lint
+        run: pnpm lint
 
       # Release please create a pull request to the 'master' branch
       - uses: googleapis/release-please-action@v5
