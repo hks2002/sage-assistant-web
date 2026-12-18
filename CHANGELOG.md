@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/hks2002/sage-assistant-web/compare/v2.0.0...v2.1.0) (2026-12-18)
+
+
+### Features
+
+* ✨build-achieve ([3b0ae22](https://github.com/hks2002/sage-assistant-web/commit/3b0ae226e61fa6620aaa2a8a982fec14b4aa917f))
+
 ## [2.0.0](https://github.com/hks2002/sage-assistant-web/compare/v1.1.0...v2.0.0) (2026-12-18)
 
 
