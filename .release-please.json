@@ -6,8 +6,9 @@
       "changelog-path": "CHANGELOG.md",
       "extra-files": [
         {
-          "type": "object",
-          "path": "package.json"
+          "type": "json",
+          "path": "package.json",
+          "jsonpath": "$.version"
         }
       ]
     }
