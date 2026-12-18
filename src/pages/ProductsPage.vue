@@ -2,90 +2,98 @@
 * @Author                : Robert Huang<56649783@qq.com>
 * @CreatedDate           : 2022-03-25 11:01:00
 * @LastEditors           : Robert Huang<56649783@qq.com>
-* @LastEditDate          : 2023-08-23 22:58:30
-* @FilePath              : sage-assistant-web/src/pages/ProductsPage.vue
-* @CopyRight             : Dedienne Aerospace China ZhuHai
+* @LastEditDate          : 2026-12-02 16:56:00
+* @CopyRight             : Dedienne Aerospace China Zhuhai
 -->
 
 <template>
-  <WaitInputLottieVue v-if="!pnRoot && isAuthorized('GESITM')" />
-  <ExceptionLottie :ErrorCode="403" v-if="!isAuthorized('GESITM')" />
-  <QSelectAxios
-    option-label="PN"
-    option-value="PNROOT"
-    data-url="/Data/PNHelper"
-    :label="$t('S.SEARCH_PRODUCT')"
-    :hint="$t('S.SEARCH_PRODUCT_HINT')"
-    input-style="font-weight:bolder;font-size:25px;text-transform:uppercase"
-    popup-content-style="font-weight:bold;font-size:25px"
-    popup-content-class="text-secondary"
-    class="q-pa-sm"
-    v-if="isAuthorized('GESITM')"
-    @update:model-value="update"
-  />
-  <div class="row q-gutter-sm q-px-sm" style="height: 150px" v-if="pnRoot">
-    <q-card class="col-4">
-      <q-scroll-area style="height: 150px">
-        <q-list-pn-list :pnRoot="pnRoot" />
-      </q-scroll-area>
-    </q-card>
-    <q-card class="col-grow">
-      <q-scroll-area style="height: 150px">
-        <EchartInventoryStock :pnRoot="pnRoot" style="padding: 0px; height: 150px" v-show="isAuthorized('CONSSDE')" />
-      </q-scroll-area>
-    </q-card>
-    <q-card class="col-4">
-      <q-scroll-area style="height: 150px">
-        <EchartDeliveryDuration :pnRoot="pnRoot" style="height: 150px" v-show="isAuthorized('GESSDH')" />
-      </q-scroll-area>
-    </q-card>
-  </div>
-  <div class="row q-px-sm" v-if="pnRoot">
-    <EchartSalesHistory :pnRoot="pnRoot" :style="echartHeight" class="col-grow" v-show="isAuthorized('GESSOH')" />
-  </div>
-  <div class="row q-px-sm" v-if="pnRoot">
-    <EchartQuoteHistory :pnRoot="pnRoot" :style="echartHeight" class="col-grow" v-show="isAuthorized('GESSQH')" />
-  </div>
-  <div class="row q-px-sm" v-if="pnRoot">
-    <EchartCostHistory :pnRoot="pnRoot" :style="echartHeight" class="col-grow" v-show="isAuthorized('GESPOH')" />
-  </div>
+  <q-page :style-fn="layoutStore.getPageStyle">
+    <div class="row q-gutter-sm q-px-sm items-center">
+      <QSelectPNHelper
+        class="col-3"
+        :label="$t('S.SEARCH_{TARGET}', { TARGET: $t('S.PRODUCTS') })"
+        @update:model-value="update"
+      />
+      <q-separator vertical />
+      <QCheckBoxWithPN />
+      <QCheckBoxWithCSPN />
+      <q-separator vertical />
+      <div>{{ $t('S.CUSTOMER') }}:</div>
+      <QCheckBoxBetweenSite />
+      <QCheckBoxExcludeHK />
+      <q-separator vertical />
+      <QSelectCurrency />
+      <QSelectRequestLimitN />
+      <q-separator vertical />
+      <QBtnDownloadFile fileName="Batch_PN_Sales_Order.xlsx" :tooltip="'Batch Sales Order Tool'" />
+      <QBtnDownloadFile fileName="Batch_PN_Sales_Quote.xlsx" :tooltip="'Batch Sales Quote Tool'" />
+      <QBtnDownloadFile fileName="Batch_PN_Sales_Cost.xlsx" :tooltip="'Batch Sales Cost Tool'" />
+      <QBtnDownloadFile fileName="Batch_PN_Sales_Cost_Details.xlsx" :tooltip="'Batch Sales Cost Details Tool'" />
+    </div>
+    <q-separator size="2px" class="q-mt-sm" />
+    <!-- one row 50px,two rows 98 px -->
+    <WaitInputLottieVue v-if="!PN" />
+    <div v-else :style="layoutStore.getDomStyle(50)">
+      <div class="row q-col-gutter-sm q-pa-sm">
+        <div class="col-12">
+          <QCardPNIndustrialization :PN="PN" />
+        </div>
+        <div class="col">
+          <q-card style="height: 300px">
+            <q-scroll-area style="height: 300px">
+              <QListPnList :PN="PN" />
+            </q-scroll-area>
+          </q-card>
+        </div>
+        <div class="col-4">
+          <EchartSalesDeliveryHistory style="height: 300px" :PN="PN" />
+        </div>
+        <div class="col-5">
+          <EchartInventoryStock style="height: 300px" :PN="PN" />
+        </div>
+
+        <div class="col-12 col-12-font-size-keep">
+          <EchartSalesOrderHistory style="height: 400px" :PN="PN" />
+        </div>
+        <div class="col-12 col-12-font-size-keep">
+          <EchartSalesQuoteHistory style="height: 400px" :PN="PN" />
+        </div>
+        <div class="col-12 col-12-font-size-keep">
+          <EchartSalesCostHistory style="height: 400px" :PN="PN" />
+        </div>
+      </div>
+    </div>
+  </q-page>
 </template>
 
-<script setup>
-import { isAuthorized } from '@/assets/auth'
-import EchartCostHistory from '@/components/echarts/EchartCostHistory.vue'
-import EchartDeliveryDuration from '@/components/echarts/EchartDeliveryDuration.vue'
-import EchartInventoryStock from '@/components/echarts/EchartInventoryStock.vue'
-import EchartQuoteHistory from '@/components/echarts/EchartQuoteHistory.vue'
-import EchartSalesHistory from '@/components/echarts/EchartSalesHistory.vue'
-import ExceptionLottie from '@/components/lottie/ExceptionLottie.vue'
-import WaitInputLottieVue from '@/components/lottie/WaitInputLottie.vue'
-import QListPnList from '@/components/products/QListPnList.vue'
-import QSelectAxios from '@/controls/QSelectAxios.vue'
-import { useQuasar } from 'quasar'
-import { computed, ref } from 'vue'
+<script setup vapor>
+import { ref } from 'vue'
 
-/* eslint-disable */
-const props = defineProps({
-  pageHeight: { type: Number, default: 0 /* not passing  */ }
-})
+import { useLayoutStore } from '@/stores/LayoutStore'
 
-// common vars
-const $q = useQuasar()
+import WaitInputLottieVue from '@/components/Lottie//LottieWaitInput.vue'
+import QBtnDownloadFile from '@/components/QBtn/QBtnDownloadFile.vue'
+import QCardPNIndustrialization from '@/components/QCard/QCardPNIndustrialization.vue'
+import QCheckBoxBetweenSite from '@/components/QCheckBox/QCheckBoxBetweenSite.vue'
+import QCheckBoxExcludeHK from '@/components/QCheckBox/QCheckBoxExcludeHK.vue'
+import QCheckBoxWithCSPN from '@/components/QCheckBox/QCheckBoxWithCSPN.vue'
+import QCheckBoxWithPN from '@/components/QCheckBox/QCheckBoxWithPN.vue'
+import QListPnList from '@/components/QList/QListPnList.vue'
+import QSelectCurrency from '@/components/QSelect/QSelectCurrency.vue'
+import QSelectPNHelper from '@/components/QSelect/QSelectPNHelper.vue'
+import QSelectRequestLimitN from '@/components/QSelect/QSelectRequestLimitN.vue'
+import EchartInventoryStock from '@/echarts/raw/EchartInventoryStock.vue'
+import EchartSalesCostHistory from '@/echarts/raw/EchartSalesCostHistory.vue'
+import EchartSalesDeliveryHistory from '@/echarts/raw/EchartSalesDeliveryHistory.vue'
+import EchartSalesOrderHistory from '@/echarts/raw/EchartSalesOrderHistory.vue'
+import EchartSalesQuoteHistory from '@/echarts/raw/EchartSalesQuoteHistory.vue'
 
-// page vars
-const pnRoot = ref('')
-
-// computed vars
-const echartHeight = computed(() => {
-  /** 56: QSelect height, 150: PnInfo height */
-  const echartItemHeight = (props.pageHeight - 56 - 150) / 3
-  return echartItemHeight > 320 ? { height: echartItemHeight + 'px' } : { height: 320 + 'px' }
-})
+const PN = ref('')
+const layoutStore = useLayoutStore()
 
 // actions
-const update = (newPNROOT) => {
-  pnRoot.value = newPNROOT
+const update = newPN => {
+  PN.value = newPN
 }
 </script>
 <style lang="scss" scoped></style>

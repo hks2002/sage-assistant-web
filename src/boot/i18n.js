@@ -1,88 +1,17 @@
-/******************************************************************************
- * @Author                : Robert Huang<56649783@qq.com>                     *
- * @CreatedDate           : 2022-03-25 11:01:00                               *
- * @LastEditors           : Robert Huang<56649783@qq.com>                     *
- * @LastEditDate          : 2024-03-25 10:06:22                               *
- * @CopyRight             : Dedienne Aerospace China ZhuHai                   *
- *****************************************************************************/
+/*******************************************************************************
+ * @Author                : Robert Huang<56649783@qq.com>                      *
+ * @CreatedDate           : 2026-07-18 17:31:07                                *
+ * @LastEditors           : Robert Huang<56649783@qq.com>                      *
+ * @LastEditDate          : 2026-10-01 12:53:12                                *
+ * @CopyRight             : Dedienne Aerospace China Zhuhai                    *
+ ******************************************************************************/
+import { defineBoot } from '#q-app'
+import { i18n, loadLanguage } from '@/i18n/i18n'
+import { useLocaleStore } from '@/stores/LocaleStore'
 
-/**
- * Use i18n outside of a Vue file:
- *
- * import { t } from '/src/assets/i18n'
- * t ('Sample Text')
- *
- *
- * Use i18n inside of a Vue file in template:
- * {{ $t ('Sample Text') }}
- *
- *
- * Use i18n inside of a vue file in script:
- *
- * import { useI18n } from 'vue-i18n'
- * const { t } = useI18n()
- * t ('Sample Text')
- */
-import { ebus } from '@/boot/ebus'
-import { Cookies, Quasar } from 'quasar'
-import { boot } from 'quasar/wrappers'
-import { createI18n } from 'vue-i18n'
+const langIso = useLocaleStore().locale || 'en-US'
+await loadLanguage(langIso)
 
-const i18n = createI18n({
-  missingWarn: true,
-  fallbackWarn: false,
-  legacy: false,
-  fallbackLocale: 'en-US',
-  messages: {
-    'en-US': {
-      Home: 'Home'
-    }
-  }
-})
-
-const { t } = i18n.global
-
-const loadLanguage = (langIso) => {
-  // Set Quasar lang pack
-  Promise.resolve(require(`quasar/lang/${langIso}.js`))
-    .then((lang) => {
-      Quasar.lang.set(lang)
-      Cookies.set('locale', lang.isoName, {
-        path: '/',
-        expires: '7d'
-      })
-    })
-    .catch((err) => {
-      // let's not break the app, so catching error
-      console.debug(err)
-    })
-
-  // Set app i18n lang
-  Promise.resolve(require(`@/i18n/${langIso}.json`))
-    .then((messages) => {
-      // set locale and locale message
-      i18n.global.locale.value = langIso
-      i18n.global.setLocaleMessage(langIso, messages)
-    })
-    .catch((err) => {
-      // let's not break the app, so catching error
-      console.debug(err)
-    })
-}
-
-ebus.on('changeLanguage', (langIso) => {
-  console.debug('\u001b[35m' + '[Event] ', 'changeLanguage', langIso)
-  loadLanguage(langIso)
-})
-
-export default boot(({ app } /* { app, router, ... } */) => {
-  const langIso = Cookies.get('locale') || 'en-US'
-  console.debug('\u001b[35m' + '[Boot] ', 'i18n', langIso)
-
-  loadLanguage(langIso)
-  // Set i18n instance on app
+export default defineBoot(({ app }) => {
   app.use(i18n)
 })
-
-// export i18n, so js file could use i18n t() outside of a Vue file
-export { i18n, t }

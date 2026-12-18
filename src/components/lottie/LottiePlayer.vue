@@ -2,17 +2,14 @@
 * @Author                : Robert Huang<56649783@qq.com>
 * @CreatedDate           : 2022-10-09 17:38:00
 * @LastEditors           : Robert Huang<56649783@qq.com>
-* @LastEditDate          : 2023-06-10 09:59:31
-* @FilePath              : src/components/lottie/LottiePlayer.vue
-* @CopyRight             : Dedienne Aerospace China ZhuHai
+* @LastEditDate          : 2026-11-13 15:54:48
+* @CopyRight             : Dedienne Aerospace China Zhuhai
 -->
-
 <template>
-  <div ref="lottieplayer"></div>
+  <div ref="lottieplayer" />
 </template>
-<script setup>
-//import lottie from 'lottie-web'
-import lottie from 'lottie-web/build/player/lottie.min.js'
+<script setup vapor>
+import lottie from 'lottie-web'
 import { onMounted, ref } from 'vue'
 
 const props = defineProps({
@@ -32,29 +29,27 @@ const props = defineProps({
   autoplay: {
     type: Boolean,
     default: true
-  },
-  background: {
-    type: String,
-    default: 'transparent'
   }
 })
 
-let lottieplayer = ref(null)
+const lottieplayer = ref(null)
+
 onMounted(() => {
   if (lottieplayer.value) {
-    lottie.loadAnimation({
+    const animation = lottie.loadAnimation({
       container: lottieplayer.value,
       renderer: 'svg',
       loop: props.loop,
       autoplay: props.autoplay,
-      animationData: props.animationData,
+      // animationData/Path, use only one of them at a time
+      // animationData: props.animationData,
       path: props.animationLink,
       rendererSettings: {
-        preserveAspectRatio: 'xMidYMid slice',
-        progressiveLoad: true,
-        background: props.background
+        preserveAspectRatio: 'xMidYMid meet',
+        progressiveLoad: true
       }
     })
+    animation.resize(400, 400)
   }
 })
 </script>

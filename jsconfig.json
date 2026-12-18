@@ -1,13 +1,13 @@
 {
+  "extends": "./.quasar/tsconfig.json",
   "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      // add webpack alias support for Auto Import/Path Intellisense
-      "@ctr/*": ["src/components/controls/*"],
-      "@/*": ["src/*"],
-      "app/*": ["*"]
-    },
-    "jsx": "preserve"
-  },
-  "exclude": ["dist", ".quasar", "node_modules"]
+    "checkJs": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "strictNullChecks": true,
+    "strictFunctionTypes": false,
+    "strictBindCallApply": false,
+    "strictPropertyInitialization": false,
+    "noImplicitThis": false
+  }
 }

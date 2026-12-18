@@ -2,99 +2,78 @@
 * @Author                : Robert Huang<56649783@qq.com>
 * @CreatedDate           : 2022-05-26 14:52:00
 * @LastEditors           : Robert Huang<56649783@qq.com>
-* @LastEditDate          : 2023-11-30 11:05:16
-* @CopyRight             : Dedienne Aerospace China ZhuHai
+* @LastEditDate          : 2026-11-02 19:05:52
+* @CopyRight             : Dedienne Aerospace China Zhuhai
 -->
-
 <template>
   <q-tabs
+    v-model="activeName"
     dense
     shrink
     no-caps
-    narrow-indicator
     mobile-arrows
+    narrow-indicator
     align="left"
     class="text-grey"
     active-color="primary"
     indicator-color="primary"
-    v-model="activeId"
+    :style="'height:' + tabHeaderHeight + 'px'"
     @update:model-value="onChangeTab"
   >
     <!-- Set the page label, such as 'S.HOME PAGE', replace space with '_' -->
-    <q-tab v-for="tab in tabs" :name="tab.id" :label="$t('S.' + upperCase(tab.name).replace(/ /g, '_'))" :key="tab.id">
-      <span class="btn-close" @click.stop="onCloseTab(tab.id)">&times;</span>
+    <q-tab
+      v-for="tab in pages"
+      :key="tab.name"
+      :name="tab.name"
+      :label="$t('S.' + snakeCase(tab.name.replace('Page', '')).toUpperCase())"
+    >
+      <span class="btn-close" @click.stop="onCloseTab(tab.name)">&times;</span>
     </q-tab>
   </q-tabs>
 
-  <q-page :style-fn="pageStyle">
-    <router-view />
-  </q-page>
+  <router-view />
 </template>
 
-<script setup>
-import { usePagesStore } from '@/stores/pageManager'
-import { upperCase } from 'lodash'
-import { provide, ref } from 'vue'
+<script setup vapor>
+import { snakeCase } from 'lodash-es'
+import { storeToRefs } from 'pinia'
+import { watch } from 'vue'
 import { useRouter } from 'vue-router'
 
-/* eslint-disable */
-const props = defineProps({
-  tabHeaderHeight: {
-    type: Number,
-    required: false,
-    default: 36 /* dense */
-  }
-})
+import { useLayoutStore } from '@/stores/LayoutStore'
+import { usePagesStore } from '@/stores/PagesStore'
 
 // common vars
 const $router = useRouter()
 const pagesStore = usePagesStore()
+const layoutStore = useLayoutStore()
 
-const tabs = ref(pagesStore.pages)
-const activeId = ref(pagesStore.activeId || 'Home')
-const activeName = ref(pagesStore.activeName || 'Home')
-
-// provide vars
-const bodyHeight = ref(0)
-provide('bodyHeight', bodyHeight)
-
-const pageStyle = (offset, height) => {
-  // "offset" is a Number (pixels) that refers to the total height of header + footer that occupies on screen,
-  // "height" is screen height
-  const style = {
-    // minHeight: `calc(100vh - ${offset + props.tabHeaderHeight}px)`,
-    // body height, with offset and tab header height
-    height: `${height - offset - props.tabHeaderHeight}px`,
-    // scroll body
-    overflow: 'scroll'
-  }
-  bodyHeight.value = height - offset - props.tabHeaderHeight
-
-  return style
-}
+const { activeName, pages } = storeToRefs(pagesStore)
+const { tabHeaderHeight } = storeToRefs(layoutStore)
 
 // events
-const onCloseTab = (tabId) => {
+const onCloseTab = name => {
   // always left one page
-  if (pagesStore.pages.length > 1) {
-    pagesStore.removePage(tabId)
-    $router.push(pagesStore.getRouteById(pagesStore.activeId))
+  if (pages.value.length > 1) {
+    pagesStore.removePage(name)
+
+    // @ts-ignore
+    $router.push(pagesStore.getRouteByName(activeName.value))
   }
 }
 
-const onChangeTab = (tabId) => {
-  pagesStore.setActivePage(tabId)
-  $router.push(pagesStore.getRouteById(tabId))
+const onChangeTab = name => {
+  pagesStore.setActivePage(name)
+  // @ts-ignore
+  $router.push(pagesStore.getRouteByName(name))
 }
 
-pagesStore.$subscribe(() => {
-  // update ui if any changes occurs
-  // changes include: addTab, removeTab, resetTab, updateLabel, setActiveTab
-  // changes exclude: changeTab
-  tabs.value = pagesStore.pages
-  activeId.value = pagesStore.activeId
-  activeName.value = pagesStore.activeName
-  document.title = require('app/package.json').productName + ' - ' + activeName.value
+// Display title
+watch(activeName, () => {
+  //console.debug(activeName.value)
+  // @ts-ignore
+  $router.push(pagesStore.getRouteByName(activeName.value))
+  document.title = 'Sage Assistant' + ' - ' + activeName.value
 })
 </script>
 
