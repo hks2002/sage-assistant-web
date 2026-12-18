@@ -1,3 +1,5 @@
+name: Build-Test-Release
+
 on:
   workflow_dispatch:
   push:
