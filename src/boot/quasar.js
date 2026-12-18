@@ -1,39 +1,73 @@
-/*********************************************************************************************************************
- * @Author                : Robert Huang<56649783@qq.com>                                                            *
- * @CreatedDate           : 2023-08-12 16:14:56                                                                      *
- * @LastEditors           : Robert Huang<56649783@qq.com>                                                            *
- * @LastEditDate          : 2023-08-27 22:19:54                                                                      *
- * @FilePath              : sage-assistant-web/src/boot/quasar.js                                                    *
- * @CopyRight             : Dedienne Aerospace China ZhuHai                                                          *
- ********************************************************************************************************************/
+/*******************************************************************************
+ * @Author                : Robert Huang<56649783@qq.com>                      *
+ * @CreatedDate           : 2026-07-18 17:31:32                                *
+ * @LastEditors           : Robert Huang<56649783@qq.com>                      *
+ * @LastEditDate          : 2026-10-01 12:53:15                                *
+ * @CopyRight             : Dedienne Aerospace China Zhuhai                    *
+ ******************************************************************************/
+import { Loading, Notify, QSpinnerBars, QInput, QBtn, QSelect, QSeparator } from 'quasar'
 
-// import 'default-passive-events'
-// set default for quasar
-import { Loading, Notify, QSpinnerBars } from 'quasar'
+QBtn.props.dense = {
+  type: Boolean,
+  default: true
+}
+QBtn.props.color = {
+  type: String,
+  default: 'primary'
+}
+
+QSelect.props.outlined = {
+  type: Boolean,
+  default: true
+}
+QSelect.props.dense = {
+  type: Boolean,
+  default: true
+}
+QSelect.props.optionsDense = {
+  type: Boolean,
+  default: true
+}
+
+QInput.props.outlined = {
+  type: Boolean,
+  default: true
+}
+QInput.props.dense = {
+  type: Boolean,
+  default: true
+}
+
+QSeparator.props.color = {
+  type: String,
+  default: 'primary'
+}
+
 Loading.setDefaults({ spinner: QSpinnerBars, spinnerSize: 40 })
 
 Notify.setDefaults({ position: 'top', textColor: 'white', html: true })
 Notify.registerType('success', {
-  icon: 'fas fa-check-square',
-  color: 'success'
+  icon: 'done',
+  color: 'green'
 })
 Notify.registerType('fail', {
-  icon: 'fas fa-exclamation-circle',
-  color: 'yellow'
+  icon: 'close',
+  color: 'yellow',
+  textColor: 'red'
 })
 Notify.registerType('error', {
-  icon: 'fas fa-exclamation-triangle',
+  icon: 'close',
   color: 'red'
 })
 Notify.registerType('warn', {
-  icon: 'fas fa-exclamation-circle',
+  icon: 'warning',
   color: 'error'
 })
 Notify.registerType('info', {
-  icon: 'fas fa-exclamation-square',
+  icon: 'error_outline',
   color: 'info'
 })
 Notify.registerType('ongoing', {
-  icon: 'fas fa-spinner',
+  icon: 'schedule',
   color: 'grey-8'
 })

@@ -2,21 +2,24 @@
 * @Author                : Robert Huang<56649783@qq.com>
 * @CreatedDate           : 2023-06-23 02:25:00
 * @LastEditors           : Robert Huang<56649783@qq.com>
-* @LastEditDate          : 2023-11-30 11:01:15
-* @CopyRight             : Dedienne Aerospace China ZhuHai
+* @LastEditDate          : 2026-11-13 15:31:30
+* @CopyRight             : Dedienne Aerospace China Zhuhai
 -->
 
 <template>
-  <div class="column flex-center" :style="{ height: height - 10 + 'px' }">
-    <LottiePlayer animationLink="/json/working.json" />
-    <div class="text-h1 text-primary">
-      {{ $t('S.WELCOME_TO {APP}', { APP: $t('S.APP_NAME') }) }}
+  <q-page class="column flex flex-center" :style-fn="layoutStore.getPageStyle">
+    <div class="column flex flex-center">
+      <LottiePlayerVue width="35vh" height="35vh" animation-link="json/working.json" />
+      <div class="text-h1 text-primary">
+        {{ $t('S.WELCOME_TO {APP}', { APP: $t('S.APP_NAME') }) }}
+      </div>
     </div>
-  </div>
+  </q-page>
 </template>
 
-<script setup>
-import LottiePlayer from '@/components/lottie/LottiePlayer.vue'
-import { inject } from 'vue'
-const height = inject('bodyHeight')
+<script setup vapor>
+import { useLayoutStore } from '@/stores/LayoutStore'
+
+import LottiePlayerVue from '@/components/Lottie/LottiePlayer.vue'
+const layoutStore = useLayoutStore()
 </script>

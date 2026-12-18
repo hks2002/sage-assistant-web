@@ -2,13 +2,11 @@
 * @Author                : Robert Huang<56649783@qq.com>
 * @CreatedDate           : 2022-03-25 11:01:00
 * @LastEditors           : Robert Huang<56649783@qq.com>
-* @LastEditDate          : 2023-08-23 15:30:44
-* @FilePath              : sage-assistant-web/src/layouts/PageFooter.vue
-* @CopyRight             : Dedienne Aerospace China ZhuHai
+* @LastEditDate          : 2026-09-07 17:25:59
+* @CopyRight             : Dedienne Aerospace China Zhuhai
 -->
-
 <template>
-  <q-footer :style="'height:' + height + 'px'">
+  <q-footer :style="'height:' + pageFooterHeight + 'px'">
     <q-bar class="fit flex-center footer">
       <div>
         <span class="q-pa-ms">{{ $t('S.DEVELOPED_BY') }} </span>
@@ -17,16 +15,15 @@
   </q-footer>
 </template>
 
-<script setup>
-/* eslint-disable */
-const props = defineProps({
-  height: {
-    type: Number,
-    required: false,
-    default: 18
-  }
-})
+<script setup vapor>
+import { storeToRefs } from 'pinia'
+
+import { useLayoutStore } from '@/stores/LayoutStore'
+
+const layoutStore = useLayoutStore()
+const { pageFooterHeight } = storeToRefs(layoutStore)
 </script>
+
 <style lang="scss" scoped>
 .footer {
   background-color: grey;

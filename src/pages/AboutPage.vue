@@ -2,12 +2,12 @@
 * @Author                : Robert Huang<56649783@qq.com>
 * @CreatedDate           : 2023-06-21 16:13:00
 * @LastEditors           : Robert Huang<56649783@qq.com>
-* @LastEditDate          : 2023-11-30 10:59:22
-* @CopyRight             : Dedienne Aerospace China ZhuHai
+* @LastEditDate          : 2026-09-07 13:52:11
+* @CopyRight             : Dedienne Aerospace China Zhuhai
 -->
 
 <template>
-  <div class="flex flex-center">
+  <q-page class="flex flex-center" :style-fn="layoutStore.getPageStyle">
     <q-card>
       <div class="row text-h6 bg-primary text-white q-pl-sm">{{ $t('S.ABOUT') }} {{ $t('S.APP_NAME') }}</div>
       <div />
@@ -33,7 +33,9 @@
               {{ srvVersion }}
             </q-chip>
           </div>
-          <li v-for="dep in srvProjectDependencies" :key="dep" class="">{{ dep.artifactId }} : {{ dep.version }}</li>
+          <li v-for="dep in srvProjectDependencies" :key="dep" class=""
+            >{{ dep['artifactId'] }} : {{ dep['version'] }}</li
+          >
         </ul>
         <ul>
           <div class="text-bold">
@@ -46,57 +48,71 @@
         </ul>
       </div>
     </q-card>
-  </div>
+  </q-page>
 </template>
 
-<script setup>
-import { axiosGet } from '@/assets/axiosActions'
-import { useQuasar } from 'quasar'
+<script setup vapor>
+import { Notify } from 'quasar'
 import { ref } from 'vue'
 
-const $q = useQuasar()
+import { axiosGetData } from '@/assets/axiosActions'
+import { t } from '@/i18n/i18n'
+import { useLayoutStore } from '@/stores/LayoutStore'
+
+import pkg from '../../package.json'
+
+const layoutStore = useLayoutStore()
+const { productName, version, dependencies } = pkg
+
 const srvName = ref('')
 const srvVersion = ref('')
 const srvProjectDependencies = ref([])
 const rptSrvName = ref('')
 const rptSrvVersion = ref('')
 const rptSrvProjectDependencies = ref([])
-const productName = require('app/package.json').productName
-const version = require('app/package.json').version
-// const author = require('app/package.json').author
-const dependencies = require('app/package.json').dependencies
 
-axiosGet('/Data/SrvInfo')
-  .then((response) => {
-    srvName.value = response.name
-    srvVersion.value = response.version
+axiosGetData('/sa-api/server/info')
+  .then(data => {
+    srvName.value = data?.name || ''
+    srvVersion.value = data?.version || ''
   })
-  .finally(() => {
-    $q.loadingBar.stop()
-  })
-
-axiosGet('/Data/SrvProjectDependencies')
-  .then((response) => {
-    srvProjectDependencies.value = response
-  })
-  .finally(() => {
-    $q.loadingBar.stop()
+  .catch(() => {
+    Notify.create({
+      type: 'error',
+      message: t('S.LOADING') + t('VAR_HOLD_WITH_SPACE', t('S.SERVER_INFO')) + t('S.FAILED')
+    })
   })
 
-axiosGet('/Report/SrvInfo')
-  .then((response) => {
-    rptSrvName.value = response.name
-    rptSrvVersion.value = response.version
+axiosGetData('/sa-api/server/dependencies')
+  .then(data => {
+    srvProjectDependencies.value = data || []
   })
-  .finally(() => {
-    $q.loadingBar.stop()
+  .catch(() => {
+    Notify.create({
+      type: 'error',
+      message: t('S.LOADING') + t('VAR_HOLD_WITH_SPACE', t('S.SERVER_DEPS')) + t('S.FAILED')
+    })
   })
 
-axiosGet('/Report/SrvProjectDependencies')
-  .then((response) => {
-    rptSrvProjectDependencies.value = response
+axiosGetData('/rpt-api/server/info')
+  .then(data => {
+    rptSrvName.value = data?.name || ''
+    rptSrvVersion.value = data?.version || ''
   })
-  .finally(() => {
-    $q.loadingBar.stop()
+  .catch(() => {
+    Notify.create({
+      type: 'error',
+      message: t('S.LOADING') + t('VAR_HOLD_WITH_SPACE', t('S.REPORT_SERVER_INFO')) + t('S.FAILED')
+    })
+  })
+axiosGetData('/rpt-api/server/dependencies')
+  .then(data => {
+    rptSrvProjectDependencies.value = data || []
+  })
+  .catch(() => {
+    Notify.create({
+      type: 'error',
+      message: t('S.LOADING') + t('VAR_HOLD_WITH_SPACE', t('S.REPORT_SERVER_DEPS')) + t('S.FAILED')
+    })
   })
 </script>

@@ -20,12 +20,13 @@
 // to match your app's branding.
 // Tip: Use the "Theme Builder" on Quasar's documentation website.
 
-$primary: #3f51b5;
+$primary: #593fb5;
 $primary-h: #3f51b5;
-$secondary: #009688;
+$secondary: #3851dd;
 $accent: #9c27b0;
 
 $dark: #1d1d1d;
+$white: white;
 
 $positive: #21ba45;
 $negative: #c10015;
@@ -35,9 +36,36 @@ $error: #c10015;
 $info: #31ccec;
 $warning: #f2c037;
 
+// app global css in SCSS form
+// below color is waiting for choose
+$sampleColor: #40a9ff;
+$sampleColor: #f759ab;
+$sampleColor: #ffa940;
+$sampleColor: #bae637;
+$sampleColor: #9254de;
+$sampleColor: #36cfc9;
+$sampleColor: #ffec3d;
+$sampleColor: #ff7a45;
+$sampleColor: #597ef7;
+$sampleColor: #73d13d;
+$sampleColor: #ffc53d;
+$sampleColor: #ff4d4f;
+$sampleColor: #69c0ff;
+$sampleColor: #ff85c0;
+$sampleColor: #ffc069;
+$sampleColor: #d3f261;
+$sampleColor: #b37feb;
+$sampleColor: #5cdbd3;
+$sampleColor: #fff566;
+$sampleColor: #ff9c6e;
+$sampleColor: #85a5ff;
+$sampleColor: #95de64;
+$sampleColor: #ffd666;
+$sampleColor: #ff7875;
+
 $toolbar-min-height: 20px;
 $toolbar-padding: 0;
 
 // add segoe ui font,
-$typography-font-family: 'Roboto', '-apple-system', 'Segoe UI', 'SegoeUI', 'Helvetica Neue', Helvetica, Arial,
-  sans-serif !default;
+$typography-font-family:
+  'Roboto', '-apple-system', 'Segoe UI', 'SegoeUI', 'Helvetica Neue', Helvetica, Arial, sans-serif !default;

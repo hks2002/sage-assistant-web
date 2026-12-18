@@ -2,79 +2,74 @@
 * @Author                : Robert Huang<56649783@qq.com>
 * @CreatedDate           : 2023-06-17 23:07:00
 * @LastEditors           : Robert Huang<56649783@qq.com>
-* @LastEditDate          : 2023-11-30 11:01:33
-* @CopyRight             : Dedienne Aerospace China ZhuHai
+* @LastEditDate          : 2026-09-14 16:42:48
+* @CopyRight             : Dedienne Aerospace China Zhuhai
 -->
 
 <template>
-  <WaitInputLottieVue v-if="!customerCode && isAuthorized('GESSIH')" />
-  <ExceptionLottieVue :ErrorCode="403" v-if="!isAuthorized('GESSIH')" />
-
-  <div class="row q-gutter-sm q-px-sm q-pt-sm" v-if="isAuthorized('GESSIH')">
-    <QSelectAxios
+  <div class="row q-gutter-sm q-px-sm q-pt-sm">
+    <QSelectQueryVue
+      class="col-grow"
       option-label="customerName"
       option-value="customerCode"
-      data-url="/Data/CustomerHelper"
-      :label="$t('S.SEARCH_CUSTOMER') + ' ' + $t('S.DOUBLE_PERCENT_FOR_ALL')"
-      input-style="font-weight:bolder;font-size:25px;text-transform:uppercase"
-      popup-content-style="font-weight:bold;font-size:25px"
+      data-url="/sa-api/CustomerHelper"
       popup-content-class="text-secondary"
-      class="col-grow"
+      popup-content-style="font-weight:bold;font-size:25px"
+      input-style="font-weight:bolder;font-size:25px;text-transform:uppercase"
+      :label="$t('S.SEARCH_CUSTOMER') + ' ' + $t('S.DOUBLE_PERCENT_FOR_ALL')"
       @input-value="checkInputAll"
       @update:model-value="searchCustomer"
     />
-    <q-toggle v-model="proSearch" :label="$t('S.PRO_SEARCH')" class="col-1" />
+    <q-toggle v-model="proSearch" class="col-1" :label="$t('S.PRO_SEARCH')" />
     <q-option-group
       v-model="dateType"
+      inline
+      class="col-3"
       :options="[
         { label: $t('F.InvoiceDate'), value: 'invoiceDate' },
         { label: $t('F.DueDate'), value: 'dueDate' },
         { label: $t('F.PaymentDate'), value: 'payDate' }
       ]"
-      inline
-      class="col-3"
     />
     <q-input
       v-model="dateFrom"
       dense
       outlined
-      debounce="1000"
       mask="date"
       type="date"
-      :label="$t('S.FROM')"
       class="col-2"
+      debounce="1000"
+      :label="$t('S.FROM')"
     />
     <q-input
       v-model="dateTo"
       dense
       outlined
-      debounce="1000"
       mask="date"
       type="date"
-      :label="$t('S.TO')"
       class="col-2"
+      debounce="1000"
+      :label="$t('S.TO')"
     />
   </div>
-  <q-list class="q-pa-sm" v-if="customerCode">
+  <q-list v-if="customerCode" class="q-pa-sm">
     <q-table-invoice-pay-vue
-      :customerCode="customerCode"
-      :dateFrom="dateFrom"
-      :dateTo="dateTo"
       :site="site"
-      :dateType="dateType"
-      :proSearch="proSearch"
+      :date-to="dateTo"
+      :date-from="dateFrom"
+      :date-type="dateType"
+      :pro-search="proSearch"
+      :customer-code="customerCode"
     />
   </q-list>
 </template>
 
-<script setup>
-import { isAuthorized } from '@/assets/auth'
-import QTableInvoicePayVue from '@/components/Financial/QTableInvoicePay.vue'
-import ExceptionLottieVue from '@/components/lottie/ExceptionLottie.vue'
-import WaitInputLottieVue from '@/components/lottie/WaitInputLottie.vue'
-import QSelectAxios from '@/controls/QSelectAxios.vue'
-import { date, LocalStorage } from 'quasar'
+<script setup vapor>
+import { LocalStorage, date } from 'quasar'
 import { inject, onBeforeUnmount, ref } from 'vue'
+
+import QSelectQueryVue from '@/components/QSelect/QSelectQueryInput.vue'
+import QTableInvoicePayVue from '@/components/QTable/QTableInvoicePay.vue'
 
 /* eslint-disable */
 const props = defineProps({
@@ -96,18 +91,18 @@ const dateFrom = ref(formatDate(fromTimeStamp, 'YYYY-MM-DD'))
 const dateTo = ref(formatDate(nowTimeStamp, 'YYYY-MM-DD'))
 
 // check if searchAll
-const checkInputAll = (inputText) => {
+const checkInputAll = inputText => {
   if (inputText === '%%') {
     customerCode.value = '%%'
   }
 }
 
-const searchCustomer = (Code) => {
+const searchCustomer = Code => {
   customerCode.value = Code
 }
 
 // events
-ebus.on('changeSite', (newSite) => {
+ebus.on('changeSite', newSite => {
   site.value = newSite
 })
 

@@ -1,172 +1,161 @@
-/******************************************************************************
- * @Author                : Robert Huang<56649783@qq.com>                     *
- * @CreatedDate           : 2022-05-20 12:50:00                               *
- * @LastEditors           : Robert Huang<56649783@qq.com>                     *
- * @LastEditDate          : 2024-03-25 10:33:38                               *
- * @CopyRight             : Dedienne Aerospace China ZhuHai                   *
- *****************************************************************************/
-
-import { axios } from '@/assets/axios'
-import { t } from '@/boot/i18n'
+/*******************************************************************************
+ * @Author                : Robert Huang<56649783@qq.com>                      *
+ * @CreatedDate           : 2026-07-21 18:58:31                                *
+ * @LastEditors           : Robert Huang<56649783@qq.com>                      *
+ * @LastEditDate          : 2026-10-01 12:47:48                                *
+ * @CopyRight             : Dedienne Aerospace China Zhuhai                    *
+ ******************************************************************************/
+import axios from 'axios'
 import { Notify } from 'quasar'
 
-/** Status Code
- *
- * Success 200
- * Error   204
- */
+import { t } from '@/i18n/i18n'
 
-const axiosGet = async (url, params) => {
-  /* Don't forget return Axios result: return axios */
-  return axios.get(url, { params: params }).then((resp) => {
-    if (resp.status == 200) {
-      /* Success */
-      return resp.data
-    } else {
+const axiosGet = async (url, params, auth) => {
+  const requestCfg = auth === null ? { method: 'get', url, params } : { method: 'get', url, params, auth }
+  return axios.request(requestCfg).then(respData => respData)
+}
+
+const axiosGetData = async (url, params, entity) => {
+  return axiosGet(url, params)
+    .then(val => {
+      return val?.data || []
+    })
+    .catch(err => {
+      // already notified by axios interceptor, e.g. timeout
+      if (err?.notified) return []
       Notify.create({
         type: 'fail',
-        message: resp.data.msg || t('S.CONTACT_ADMIN')
+        message: t('S.GET') + t('VAR_HOLD_WITH_SPACE', { VAR_HOLD: entity }) + t('S.FAILED')
       })
-
-      return Promise.reject('Failed')
-    }
-  })
-}
-
-const axiosPost = async (url, data) => {
-  /* Don't forget return Axios result: return axios */
-  return axios.post(url, { data: data }).then((resp) => {
-    if (resp.status == 200) {
-      /* Success */
-      return resp.data
-    } else {
-      Notify.create({
-        type: 'fail',
-        message: resp.data.msg || t('S.CONTACT_ADMIN')
-      })
-
-      return Promise.reject('Failed')
-    }
-  })
-}
-
-const axiosDelete = async (url, params) => {
-  const entity = url.replace('/Data/', '')
-
-  if (Object.keys(params).length == 0) {
-    /* No Target */
-    Notify.create({
-      type: 'warn',
-      message: t('S.AT_LEAST_ONE')
     })
+}
 
-    return Promise.reject('Failed')
+const axiosPost = async (url, data, auth) => {
+  const requestCfg = auth === null ? { method: 'post', url, data } : { method: 'post', url, data, auth }
+  return axios.request(requestCfg).then(respData => respData)
+}
+
+const axiosDelete = async (url, params, entity) => {
+  if (Object.keys(params).length === 0) {
+    Notify.create({ type: 'warn', message: t('S.AT_LEAST_ONE') })
+    return Promise.reject('Params length equal 0')
   } else {
-    /* Donn't forget return Axios result: return axios */
-    return axios.delete(url, { params: params }).then((resp) => {
-      if (resp.status == 200) {
-        /* Success */
-        Notify.create({
-          type: 'fail',
-          message: t('S.DELETE') + t(' {VAR_HOLD_WITH_SPACE} ', { VAR_HOLD: entity }) + t('S.SUCCESS')
-        })
-
-        return new Promise.resolve('Success')
-      } else {
-        Notify.create({
-          type: 'fail',
-          message: resp.data.msg || t('S.CONTACT_ADMIN')
-        })
-
-        return Promise.reject('Failed')
-      }
-    })
-  }
-}
-
-const axiosCreate = async (url, data) => {
-  const entity = url.replace('/Data/', '')
-
-  if (Object.keys(data).length == 0) {
-    /* No Target */
-    Notify.create({
-      type: 'warn',
-      message: t('S.CAN_NOT_BE_EMPTY')
-    })
-
-    return Promise.reject('Failed')
-  } else {
-    /* Donn't forget return Axios result: return axios */
-    return axios.post(url, { data: data }).then((resp) => {
-      if (resp.status == 200) {
-        /* Success */
+    return axios
+      .request({ method: 'delete', url, params })
+      .then(val => {
         Notify.create({
           type: 'success',
-          message: t('S.CREATE') + t(' {VAR_HOLD_WITH_SPACE} ', { VAR_HOLD: entity }) + t('S.SUCCESS')
+          message: t('S.DELETE') + t('VAR_HOLD_WITH_SPACE', { VAR_HOLD: entity }) + t('S.SUCCESS')
         })
-
-        return new Promise.resolve('Success')
-      }
-      {
+        return val
+      })
+      .catch(e => {
         Notify.create({
           type: 'fail',
-          message: resp.data.msg || t('S.CONTACT_ADMIN')
+          message: t('S.DELETE') + t('VAR_HOLD_WITH_SPACE', { VAR_HOLD: entity }) + t('S.FAILED')
         })
-
-        return Promise.reject('Failed')
-      }
-    })
+        return Promise.reject(e)
+      })
   }
 }
 
-const axiosModify = async (url, params, data) => {
-  const entity = url.replace('/Data/', '')
-
-  if (Object.keys(params).length == 0) {
-    /* No Target */
-    Notify.create({
-      type: 'warn',
-      message: t('S.CAN_NOT_BE_EMPTY')
-    })
-
-    return new Promise.resolve('Failed')
-  } else if (Object.keys(params)[0] === '0') {
-    /* More than one Recorder */
-    Notify.create({
-      type: 'warn',
-      message: t('S.MUST_ONLY_ONE')
-    })
-
-    return new Promise.resolve('Failed')
+const axiosUnassign = async (url, params, entity) => {
+  if (Object.keys(params).length === 0) {
+    Notify.create({ type: 'warn', message: t('S.AT_LEAST_ONE') })
+    return Promise.reject('Params length equal 0')
   } else {
-    /* Donn't forget return Axios result: return axios */
-    return axios.put(url, { params: params, data: data }).then((resp) => {
-      if (resp.status == 200) {
-        /* Success */
+    return axios
+      .request({ method: 'delete', url, params })
+      .then(val => {
         Notify.create({
           type: 'success',
-          message: t('S.MODIFY') + t(' {VAR_HOLD_WITH_SPACE} ', { VAR_HOLD: entity }) + t('S.SUCCESS')
+          message: t('S.UNASSIGN') + t('VAR_HOLD_WITH_SPACE', { VAR_HOLD: entity }) + t('S.SUCCESS')
         })
-
-        return new Promise.resolve('Success')
-      } else if (resp.status == 204) {
-        /* Error */
+        return val
+      })
+      .catch(e => {
         Notify.create({
           type: 'fail',
-          message: t('S.MODIFY') + t(' {VAR_HOLD_WITH_SPACE} ', { VAR_HOLD: entity }) + t('S.FAILED')
+          message: t('S.UNASSIGN') + t('VAR_HOLD_WITH_SPACE', { VAR_HOLD: entity }) + t('S.FAILED')
         })
-
-        return Promise.reject('Failed')
-      } else {
-        /* UnSupport */
-        Notify.create({
-          type: 'fail',
-          message: t('S.CONTACT_ADMIN')
-        })
-
-        return Promise.reject('Failed')
-      }
-    })
+        return Promise.reject(e)
+      })
   }
 }
-export { axiosCreate, axiosDelete, axiosGet, axiosModify, axiosPost }
+
+const axiosCreate = async (url, data, entity) => {
+  if (Object.keys(data).length === 0) {
+    Notify.create({ type: 'warn', message: t('S.CAN_NOT_BE_EMPTY') })
+    return Promise.reject('Data cannot be empty')
+  } else {
+    return axios
+      .request({ method: 'post', url, data })
+      .then(val => {
+        Notify.create({
+          type: 'success',
+          message: t('S.CREATE') + t('VAR_HOLD_WITH_SPACE', { VAR_HOLD: entity }) + t('S.SUCCESS')
+        })
+        return val
+      })
+      .catch(e => {
+        Notify.create({
+          type: 'fail',
+          message: t('S.CREATE') + t('VAR_HOLD_WITH_SPACE', { VAR_HOLD: entity }) + t('S.FAILED')
+        })
+        return Promise.reject(e)
+      })
+  }
+}
+
+const axiosAssign = async (url, data, entity) => {
+  if (Object.keys(data).length === 0) {
+    Notify.create({ type: 'warn', message: t('S.CAN_NOT_BE_EMPTY') })
+    return Promise.reject('Data cannot be empty')
+  } else {
+    return axios
+      .request({ method: 'post', url, data })
+      .then(val => {
+        Notify.create({
+          type: 'success',
+          message: t('S.ASSIGN') + t('VAR_HOLD_WITH_SPACE', { VAR_HOLD: entity }) + t('S.SUCCESS')
+        })
+        return val
+      })
+      .catch(e => {
+        Notify.create({
+          type: 'fail',
+          message: t('S.ASSIGN') + t('VAR_HOLD_WITH_SPACE', { VAR_HOLD: entity }) + t('S.FAILED')
+        })
+        return Promise.reject(e)
+      })
+  }
+}
+
+const axiosModify = async (url, data, entity) => {
+  if (Object.keys(data).length === 0) {
+    Notify.create({ type: 'warn', message: t('S.CAN_NOT_BE_EMPTY') })
+    return Promise.reject('Data cannot be empty')
+  } else if (Object.keys(data)[0] === '0') {
+    Notify.create({ type: 'warn', message: t('S.MUST_ONLY_ONE') })
+    return Promise.reject('Must only one record')
+  } else {
+    return axios
+      .request({ method: 'put', url, data })
+      .then(val => {
+        Notify.create({
+          type: 'success',
+          message: t('S.MODIFY') + t('VAR_HOLD_WITH_SPACE', { VAR_HOLD: entity }) + t('S.SUCCESS')
+        })
+        return val
+      })
+      .catch(e => {
+        Notify.create({
+          type: 'fail',
+          message: t('S.MODIFY') + t('VAR_HOLD_WITH_SPACE', { VAR_HOLD: entity }) + t('S.FAILED')
+        })
+        return Promise.reject(e)
+      })
+  }
+}
+
+export { axiosCreate, axiosDelete, axiosGet, axiosGetData, axiosModify, axiosPost, axiosAssign, axiosUnassign }

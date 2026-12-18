@@ -1,20 +1,17 @@
 {
-  "workbench.iconTheme": "material-icon-theme",
-  // eslint
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "vue"
-  ],
+  "workbench.iconTheme": "vscode-icons",
   // bracket pair colorizer
   "editor.bracketPairColorization.enabled": true,
   "editor.guides.bracketPairs": true,
   // editor
-  "editor.codeActionsOnSave": [
-    "source.fixAll.eslint",
-    "source.organizeImports",
-  ],
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  // eslint
+  "eslint.validate": ["vue"],
+  "eslint.codeActionsOnSave.options": {
+    "fixAll": true
+  },
   // format when
   "editor.formatOnPaste": true,
   "editor.formatOnSave": true,
@@ -24,47 +21,28 @@
   // large file
   "editor.largeFileOptimizations": true,
   // language server settings
-  "[html]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
   "[vue]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[jsonc]": {
-    "editor.defaultFormatter": "vscode.json-language-features"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[json]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
-  // path-intellisense
-  "path-intellisense.autoTriggerNextSuggestion": true,
-  "path-intellisense.mappings": {
-    "@": "${workspaceRoot}/src"
-  },
-  // volar
-  "volar.autoCompleteRefs": true,
   // i18n Ally
-  "i18n-ally.localesPaths": [
-    "src/i18n"
-  ],
-  // set sourceLanguage to a lang which not in the i18n folder,
-  // then we can add translate for all lang that in the i18n folder
-  "i18n-ally.sourceLanguage": "en",
+  // i18n-ally, displayLanguage is important
   "i18n-ally.displayLanguage": "en-US",
-  "i18n-ally.namespace": false,
-  // pathMatcher is very important, if using namespace
-  "i18n-ally.pathMatcher": "{locale}.json",
-  "i18n-ally.keystyle": "nested",
+  "i18n-ally.localesPaths": ["src/i18n"],
   "i18n-ally.sortKeys": true,
-  "i18n-ally.translate.engines": [
-    "google"
-  ],
+  "i18n-ally.keystyle": "nested",
+  "i18n-ally.translate.engines": ["google"],
   // cspell
   "cSpell.customDictionaries": {
     "project-words": {
@@ -75,5 +53,18 @@
     },
     "custom": true, // Enable the `custom` dictionary
     "internal-terms": false // Disable the `internal-terms` dictionary
-  }
+  },
+  "auto-header-plus.commentElementsValue": {
+    "CopyRight": "Dedienne Aerospace China Zhuhai"
+  },
+  "auto-header-plus.commentElements": ["Author", "CreatedDate", "LastEditors", "LastEditDate", "CopyRight"],
+  "auto-header-plus.additionalComment": "",
+  "auto-header-plus.style.0": {
+    "applyTo": "c|cpp|h|hpp|cs|java|js|ts|go|php|rs",
+    "commentElementWidth": 25,
+    "lineWidth": 80
+  },
+  "js/ts.experimental.useTsgo": false,
+  "trae.tab.enableRename": false,
+  "trae.tab.enableAutoImport": false
 }

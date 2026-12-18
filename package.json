@@ -1,48 +1,50 @@
 {
-  "name": "web",
+  "name": "sa-web",
   "version": "1.1.0",
-  "description": "An Assistant for Sage",
-  "productName": "SageAssistantWeb",
-  "author": "Robert Huang<r.huang@dedienne-aero.com><56649783@qq.com>",
   "private": true,
+  "description": "An Assistant for Sage",
+  "author": "Robert Huang<r.huang@dedienne-aero.com><56649783@qq.com>",
+  "type": "module",
   "scripts": {
-    "lint": "eslint --ext .js,.vue ./",
-    "test": "echo \"No test specified\" && exit 0",
-    "format": "prettier --write \"**/*.{js,ts,vue,scss,html,md}\" --ignore-path .gitignore"
+    "lint": "eslint --fix -c ./eslint.config.js \"./src*/**/*.{js,cjs,mjs,vue}\"",
+    "fmt": "oxfmt",
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "postinstall": "quasar prepare --silent"
   },
   "dependencies": {
-    "@quasar/extras": "^1.16.8",
-    "axios": "^1.6.2",
-    "core-js": "^3.33.2",
-    "default-passive-events": "^2.0.0",
-    "echarts": "^5.4.3",
-    "global": "^4.4.0",
-    "lodash": "^4.17.21",
-    "lottie-web": "^5.12.2",
-    "pinia": "^2.1.7",
-    "pinia-plugin-persist": "^1.0.0",
-    "quasar": "^2.14.0",
-    "vue": "^3.3.8",
-    "vue-i18n": "^9.6.5",
-    "vue-router": "^4.2.5",
+    "@guolao/vue-monaco-editor": "^1.6.0",
+    "@quasar/extras": "^2.0.2",
+    "axios": "^1.16.1",
+    "echarts": "^6.1.0",
+    "lodash-es": "^4.17.12",
+    "lottie-web": "^5.13.0",
+    "pinia": "^4.0.3",
+    "pinia-plugin-persistedstate": "^4.5.0",
+    "quasar": "^2.35.4",
+    "vue": "^3.5.47",
+    "vue-i18n": "^11.5.1",
+    "vue-pdfz": "^1.0.3",
+    "vue-router": "^5.1.0",
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "^7.23.3",
-    "@quasar/app-webpack": "^3.12.0",
-    "@quasar/cli": "^2.3.0",
-    "@types/echarts": "^4.9.21",
-    "@types/lodash": "^4.14.201",
-    "@typescript-eslint/eslint-plugin": "^6.11.0",
-    "@typescript-eslint/parser": "^6.11.0",
-    "eslint": "^8.53.0",
-    "eslint-config-prettier": "^9.0.0",
-    "eslint-plugin-quasar": "^1.1.0",
-    "eslint-plugin-vue": "^9.18.1",
-    "eslint-webpack-plugin": "^4.0.1",
-    "mockjs": "^1.1.0",
-    "moment": "^2.29.4",
-    "prettier": "^3.1.0"
+    "@eslint/js": "^10.0.1",
+    "@quasar/app-vite": "^3.0.0",
+    "autoprefixer": "^10.4.27",
+    "cspell": "^9.6.0",
+    "eslint": "^10.8.0",
+    "eslint-import-resolver-node": "^0.4.0",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-vue": "^10.8.0",
+    "globals": "^17.4.0",
+    "oxfmt": "^0.72.0",
+    "postcss": "^8.5.8",
+    "rollup-plugin-visualizer": "7.0.1",
+    "vite-plugin-checker": "^0.14.5",
+    "vite-plugin-compression2": "^2.5.3",
+    "vue-eslint-parser": "^10.4.0"
   },
   "browserslist": [
     "last 10 Chrome versions",
@@ -56,8 +58,7 @@
     "last 5 Opera versions"
   ],
   "engines": {
-    "node": ">= 12.22.1",
-    "npm": ">= 6.13.4",
-    "yarn": ">= 1.21.1"
-  }
+    "node": "^28 || ^26 || ^24 || ^22.12"
+  },
+  "productName": "SageAssistantWeb"
 }

@@ -21,6 +21,7 @@ node_modules
 /src-bex/js/core
 
 # Log files
+debug.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -34,3 +35,9 @@ yarn-error.log*
 
 yarn.lock
 package-lock.json
+pnpm-lock.json
+
+public/monaco-editor
+
+# ESLint cache
+.eslintcache

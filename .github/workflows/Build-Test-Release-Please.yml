@@ -20,27 +20,27 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Install Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v5
         with:
-          node-version: 18.x
+          node-version: 24.x
+
+      - uses: pnpm/action-setup@v5
+        name: Install pnpm
+        with:
+          version: 10
 
       - name: Install dependencies
-        run: yarn --frozen-lockfile
+        run: pnpm install
 
-      - run: xvfb-run -a yarn test
-        if: runner.os == 'Linux'
-      - run: yarn test
-        if: runner.os != 'Linux'
+      - name: Lint
+        run: pnpm lint
 
       # Release please create a pull request to the 'master' branch
-      - uses: google-github-actions/release-please-action@v3
+      - uses: googleapis/release-please-action@v5
         with:
-          release-type: node
-          #package-name: release-please-action
-          extra-files: |
-            README.md
-            CHANGELOG.md
-
+          token: ${{ secrets.GITHUB_TOKEN }}
+          config-file: .release-please.json
+          manifest-file: .release-please.manifest

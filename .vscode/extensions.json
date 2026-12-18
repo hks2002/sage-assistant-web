@@ -1,19 +1,11 @@
 {
   "recommendations": [
-    "dbaeumer.vscode-eslint",
-    "pkief.material-icon-theme",
-    "wayou.vscode-todo-highlight",
-    "esbenp.prettier-vscode",
-    "christian-kohler.path-intellisense",
-    "steoates.autoimport",
-    "syler.sass-indented",
-    "sibiraj-s.vscode-scss-formatter",
-    "sdras.vue-vscode-snippets",
+    "editorconfig.editorconfig",
+    "vue.volar",
     "lokalise.i18n-ally",
-    "richie5um2.vscode-sort-json",
-    "streetsidesoftware.code-spell-checker",
-    "adpyke.vscode-sql-formatter",
-    "vue.volar"
+    "merbleueaviation.auto-header-plus",
+    "merbleueaviation.emoji-commit-tiny",
+    "wayou.vscode-todo-highlight"
   ],
   "unwantedRecommendations": [
     "misterj.vue-volar-extention-pack",
