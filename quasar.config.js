@@ -86,7 +86,7 @@ export default defineConfig((/*ctx*/) => {
         // @ts-ignore
         viteConf.plugins.push(
           visualizer({
-            open: true,
+            open: false,
             filename: 'dist/stats.html',
             gzipSize: true,
             brotliSize: true
