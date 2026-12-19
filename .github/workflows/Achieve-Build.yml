@@ -1,20 +1,29 @@
 name: Achieve-Build
 
 on:
-  release:
-    types: [published]
-  push:
-    tags: ['v*']
+  workflow_run:
+    workflows:
+      - Build-Test-Release
+    types:
+      - completed
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   build-and-archive:
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      - name: Get latest release tag
+        id: tag
+        run: |
+          TAG=$(git describe --tags --abbrev=0)
+          echo "tag_name=$TAG" >> "$GITHUB_OUTPUT"
 
       - name: Install Node.js
         uses: actions/setup-node@v5
@@ -35,11 +44,11 @@ jobs:
       - name: Package dist/spa
         run: |
           cd dist/spa
-          zip -r "../../sage-assistant-web-${{ github.event.release.tag_name }}.zip" .
+          zip -r "../../sage-assistant-web-${{ steps.tag.outputs.tag_name }}.zip" .
 
       - name: Upload to Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ github.event.release.tag_name }}
-          files: sage-assistant-web-${{ github.event.release.tag_name }}.zip
+          tag_name: ${{ steps.tag.outputs.tag_name }}
+          files: sage-assistant-web-${{ steps.tag.outputs.tag_name }}.zip
           overwrite_files: true
