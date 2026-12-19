@@ -57,6 +57,7 @@ serviceworker
 SOBOM
 SOBOMPO
 SOBOMPORA
+softprops
 SOQA
 srenum
 srvedi

@@ -1,3 +1,5 @@
+name: Build-Test-Release
+
 on:
   workflow_dispatch:
   push:
@@ -19,15 +21,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Install Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: 24.x
-
-      - uses: pnpm/action-setup@v5
+      - uses: pnpm/action-setup@v6
         name: Install pnpm
         with:
           version: 10
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+          cache: pnpm
 
       - name: Install dependencies
         run: pnpm install
@@ -46,5 +49,5 @@ jobs:
       - uses: googleapis/release-please-action@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          config-file: .release-please.json
-          manifest-file: .release-please.manifest
+          config-file: .release.config.json
+          manifest-file: .release.version.json

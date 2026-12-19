@@ -1,58 +1,5 @@
 # Changelog
 
-## [2.0.0](https://github.com/hks2002/sage-assistant-web/compare/v1.1.0...v2.0.0) (2026-12-18)
-
-
-### ⚠ BREAKING CHANGES
-
-* ♻️break change
-* ♻️new version
-
-### Bug Fixes
-
-* 🐛fix miss watch ([14edee7](https://github.com/hks2002/sage-assistant-web/commit/14edee7c585535b34abd7d6320712fcd614ff50b))
-* rename lottie dir to Lottie for case-sensitive CI ([3dc25b1](https://github.com/hks2002/sage-assistant-web/commit/3dc25b19839966fcbee31b679242df586429d0d5))
-
-
-### Performance Improvements
-
-* 🚀using brotli instead of gzip ([26c1c38](https://github.com/hks2002/sage-assistant-web/commit/26c1c38029972032c6fcaf37194d8eb1d0578ecf))
-
-
-### Code Refactoring
-
-* ♻️break change ([299ace4](https://github.com/hks2002/sage-assistant-web/commit/299ace4a481b1c3e103c1d2ca3fc8393c4ccf98e))
-* ♻️new version ([5f7a97a](https://github.com/hks2002/sage-assistant-web/commit/5f7a97a37cb2ed01f667a2124aedc92673820041))
-
-## [2.1.0](https://github.com/hks2002/sage-assistant-web/compare/v2.0.0...v2.1.0) (2026-12-18)
-
-
-### Features
-
-* ✨build-achieve ([3b0ae22](https://github.com/hks2002/sage-assistant-web/commit/3b0ae226e61fa6620aaa2a8a982fec14b4aa917f))
-
-## [2.0.0](https://github.com/hks2002/sage-assistant-web/compare/v1.1.0...v2.0.0) (2026-12-18)
-
-
-### ⚠ BREAKING CHANGES
-
-* ♻️new version
-
-### Bug Fixes
-
-* 🐛fix miss watch ([14edee7](https://github.com/hks2002/sage-assistant-web/commit/14edee7c585535b34abd7d6320712fcd614ff50b))
-* rename lottie dir to Lottie for case-sensitive CI ([2d308cd](https://github.com/hks2002/sage-assistant-web/commit/2d308cd38f2efb57fd4bdbd4d653c10fedd6b809))
-
-
-### Performance Improvements
-
-* 🚀using brotli instead of gzip ([26c1c38](https://github.com/hks2002/sage-assistant-web/commit/26c1c38029972032c6fcaf37194d8eb1d0578ecf))
-
-
-### Code Refactoring
-
-* ♻️new version ([5f7a97a](https://github.com/hks2002/sage-assistant-web/commit/5f7a97a37cb2ed01f667a2124aedc92673820041))
-
 ## [1.1.0](https://github.com/hks2002/sage-assistant-web/compare/v1.0.4...v1.1.0) (2023-12-13)
 
 ### Features

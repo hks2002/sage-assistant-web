@@ -1,0 +1,59 @@
+name: Achieve
+
+on:
+  workflow_run:
+    workflows:
+      - Build-Test-Release
+    types:
+      - completed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-archive:
+    if: |
+      github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.head_commit.message, 'chore(master): release')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Get latest release tag
+        id: tag
+        run: |
+          TAG=$(git describe --tags --abbrev=0)
+          echo "tag_name=$TAG" >> "$GITHUB_OUTPUT"
+
+      - uses: pnpm/action-setup@v6
+        name: Install pnpm
+        with:
+          version: 10
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build
+        run: pnpm build
+
+      - name: Package dist/spa
+        run: |
+          cd dist/spa
+          zip -r "../../sage-assistant-web-spa-${{ steps.tag.outputs.tag_name }}.zip" .
+
+      - name: Upload to Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.tag.outputs.tag_name }}
+          files: sage-assistant-web-spa-${{ steps.tag.outputs.tag_name }}.zip
+          overwrite_files: true
