@@ -2,7 +2,7 @@
  * @Author                : Robert Huang<56649783@qq.com>                      *
  * @CreatedDate           : 2026-07-21 19:14:01                                *
  * @LastEditors           : Robert Huang<56649783@qq.com>                      *
- * @LastEditDate          : 2026-11-13 00:10:30                                *
+ * @LastEditDate          : 2026-12-21 10:16:33                                *
  * @CopyRight             : Dedienne Aerospace China Zhuhai                    *
  ******************************************************************************/
 import { t } from '@/i18n/i18n'
@@ -40,8 +40,11 @@ const isUrl = val => {
 
 const isDate = val => {
   if (val === null || val === undefined || val === '') return true
-  const date = new Date(String(val))
-  return !isNaN(date.getTime()) || t('S.INVALID_DATE')
+  const str = String(val)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(str)) return t('S.INVALID_DATE')
+  const [year, month, day] = str.split('-').map(Number)
+  const date = new Date(year, month - 1, day)
+  return (date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day) || t('S.INVALID_DATE')
 }
 
 const isPositiveNumber = val => {

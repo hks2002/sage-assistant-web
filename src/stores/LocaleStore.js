@@ -2,7 +2,7 @@
  * @Author                : Robert Huang<56649783@qq.com>                      *
  * @CreatedDate           : NaN-NaN-NaN NaN:NaN:NaN                            *
  * @LastEditors           : Robert Huang<56649783@qq.com>                      *
- * @LastEditDate          : 2026-11-17 16:38:05                                *
+ * @LastEditDate          : 2026-12-21 13:10:07                                *
  * @CopyRight             : Dedienne Aerospace China Zhuhai                    *
  ******************************************************************************/
 import { acceptHMRUpdate, defineStore } from 'pinia'
@@ -17,8 +17,6 @@ export const useLocaleStore = defineStore('LocaleStore', {
   state: () => ({
     locale: 'en-US',
     language: 'ENG',
-    dateInputMask: '####-##-##',
-    dateMask: 'YYYY-MM-DD',
     dateFrom: dateRange.dateFrom,
     dateTo: dateRange.dateTo,
 
