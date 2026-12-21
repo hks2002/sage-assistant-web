@@ -2,7 +2,7 @@
 * @Author                : Robert Huang<56649783@qq.com>
 * @CreatedDate           : 2024-12-30 14:37:00
 * @LastEditors           : Robert Huang<56649783@qq.com>
-* @LastEditDate          : 2026-12-18 01:54:58
+* @LastEditDate          : 2026-12-22 09:32:30
 * @CopyRight             : Dedienne Aerospace China Zhuhai
 -->
 
@@ -21,6 +21,11 @@
       <q-separator vertical />
       <QSelectCurrency />
       <q-separator vertical />
+      <QSelectCustomer />
+      <q-separator vertical />
+      <QSelectRep />
+      <QCheckBoxMySales />
+      <q-separator vertical />
       <div>{{ $t('S.CUSTOMER') }}:</div>
       <QCheckBoxBetweenSite />
       <QCheckBoxExcludeHK />
@@ -28,12 +33,6 @@
       <QCheckBoxSOLineOpenFlag />
       <QCheckBoxSOLineCloseFlag />
       <q-separator vertical />
-      <QSelectCustomer />
-      <q-separator vertical />
-      <QSelectRep />
-      <QCheckBoxMySales />
-      <q-separator vertical />
-      <QCheckBoxProfitDetails />
       <q-checkbox v-model="projectProfitSearchMore" dense :label="$t('S.SHOW_SEARCH_MORE')" />
       <template v-if="projectProfitSearchMore">
         <QSelectCustomerCategory />
@@ -43,6 +42,7 @@
         <QSelectPNProgram />
         <QSelectPNFamily />
       </template>
+      <QCheckBoxProfitDetails />
       <q-separator vertical />
       <QBtnDownloadFile fileName="Batch_Order_Profit.xlsx" :tooltip="'Order Profit Tool'" />
       <QBtnDownloadFile fileName="Batch_Order_Profit_Details.xlsx" :tooltip="'Order Profit Tool(Details)'" />
@@ -54,7 +54,7 @@
     <div :style="layoutStore.getDomStyle(98)">
       <div class="row q-col-gutter-sm q-pa-sm">
         <div class="col-12">
-          <QTableProjectProfit style="height: 1200px" />
+          <QTableProjectProfit />
         </div>
       </div>
     </div>

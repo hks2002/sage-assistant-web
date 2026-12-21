@@ -84,7 +84,7 @@
 /* sticky table style */
 .table-sticky {
   /* height or max-height is important */
-  max-height: 1024px;
+  max-height: calc(100vh - 200px);
 
   /* ========= sticky the header ========= */
   thead th {
