@@ -2,7 +2,7 @@
 * @Author                : Robert Huang<56649783@qq.com>
 * @CreatedDate           : 2022-03-25 11:01:00
 * @LastEditors           : Robert Huang<56649783@qq.com>
-* @LastEditDate          : 2026-12-17 23:24:52
+* @LastEditDate          : 2026-12-21 16:11:42
 * @CopyRight             : Dedienne Aerospace China Zhuhai
 -->
 
@@ -112,7 +112,7 @@ function doUpdate() {
         'OrderDate',
         'ProjectNO',
         'OriProjectNO',
-        'QTY',
+        'Qty',
         'Unit',
         'LineNetPrice',
         'LineCurrency',
