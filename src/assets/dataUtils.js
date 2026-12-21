@@ -3,7 +3,7 @@ import { Screen } from 'quasar'
  * @Author                : Robert Huang<56649783@qq.com>                      *
  * @CreatedDate           : 2026-07-21 19:01:48                                *
  * @LastEditors           : Robert Huang<56649783@qq.com>                      *
- * @LastEditDate          : 2026-10-01 12:47:57                                *
+ * @LastEditDate          : 2026-12-21 16:09:55                                *
  * @CopyRight             : Dedienne Aerospace China Zhuhai                    *
  ******************************************************************************/
 import { utils, writeFileXLSX } from 'xlsx'
@@ -21,18 +21,9 @@ const jsonToTable = (title, jsonData, headers) => {
   if (jsonData.length === 0) return ''
   if (!headers) headers = Object.keys(jsonData[0])
 
-  let tableHeight = '400px'
-  if (Screen.gt.lg) {
-    tableHeight = '900px'
-  } else if (Screen.gt.md) {
-    tableHeight = '700px'
-  } else if (Screen.gt.sm) {
-    tableHeight = '600px'
-  } else if (Screen.gt.xs) {
-    tableHeight = '500px'
-  }
+  let tableHeight = Screen.height - 150
 
-  let table = `<div style="height: ${tableHeight}; overflow: auto;" class="q-markup-table q-table__container q-table__card q-table--horizontal-separator q-table--dense q-table--no-wrap q-pa-none"><table class="q-table">`
+  let table = `<div style="height: ${tableHeight}px; overflow: auto;" class="q-markup-table q-table__container q-table__card q-table--horizontal-separator q-table--dense q-table--no-wrap q-pa-none"><table class="q-table">`
   table += `<thead style="position: sticky; top: 0px; z-index: 1;">`
   table += `<tr><th colspan="${headers.length}" style="padding: 0px;" class="bg-white text-primary">`
   table += `<div class="q-toolbar row no-wrap items-center text-primary shadow-2"><div class="q-toolbar__title ellipsis">${title}</div></div>`

@@ -46,6 +46,7 @@ oxlint
 paginations
 persistedstate
 pinia
+PLIKE
 PNOG
 PNROOT
 ppaid

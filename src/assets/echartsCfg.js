@@ -2,7 +2,7 @@
  * @Author                : Robert Huang<56649783@qq.com>                      *
  * @CreatedDate           : 2026-09-04 22:38:11                                *
  * @LastEditors           : Robert Huang<56649783@qq.com>                      *
- * @LastEditDate          : 2026-12-02 17:13:49                                *
+ * @LastEditDate          : 2026-12-21 17:07:23                                *
  * @CopyRight             : Dedienne Aerospace China Zhuhai                    *
  ******************************************************************************/
 import { BarChart, LineChart, PieChart, SankeyChart, ScatterChart } from 'echarts/charts'
@@ -20,7 +20,9 @@ import * as echarts from 'echarts/core'
 import { SVGRenderer } from 'echarts/renderers'
 import { Dialog, date, Screen } from 'quasar'
 
-import { jsonToExcel, jsonToMultiLine, jsonToTable } from '@/assets/dataUtils'
+import { jsonToExcel, jsonToMultiLine } from '@/assets/dataUtils'
+
+import QTableDialog from '@/components/QTable/template/QTableDialog.vue'
 
 echarts.use([
   SVGRenderer,
@@ -259,13 +261,11 @@ const toolbox = (titleTxt, data, headers) => {
         icon: 'path://M17.5,17.3H33 M17.5,17.3H33 M45.4,29.5h-28 M11.5,2v56H51V14.8L38.4,2H11.5z M38.4,2.2v12.7H51 M45.4,41.7h-28',
         onclick: () => {
           Dialog.create({
-            message: jsonToTable(titleTxt, data, headers),
-            html: true,
-            fullWidth: true,
-            fullHeight: true,
-            ok: {
-              icon: 'fas fa-sign-out-alt',
-              color: 'primary'
+            component: QTableDialog,
+            componentProps: {
+              title: titleTxt,
+              data: data,
+              header: headers
             }
           })
             .onOk(() => {})
