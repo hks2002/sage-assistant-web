@@ -2,14 +2,14 @@
 * @Author                : Robert Huang<56649783@qq.com>
 * @CreatedDate           : 2023-06-23 01:09:00
 * @LastEditors           : Robert Huang<56649783@qq.com>
-* @LastEditDate          : 2026-12-21 17:58:31
+* @LastEditDate          : 2026-12-21 18:49:06
 * @CopyRight             : Dedienne Aerospace China Zhuhai
 -->
 
 <template>
   <q-dialog ref="dialogRef" full-width full-height @hide="onDialogHide">
-    <q-card bordered>
-      <q-card-section>
+    <q-card style="height: 98vh; max-height: 98vh; display: flex; flex-direction: column">
+      <q-card-section style="flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column">
         <q-table
           dense
           bordered
@@ -19,10 +19,11 @@
           virtual-scroll-slice-size="50"
           virtual-scroll-slice-ratio-after="1"
           virtual-scroll-slice-ratio-before="1"
-          table-style="max-height: calc(100vh - 60px)"
+          style="flex: 1 1 auto; min-height: 0; max-height: none"
           :rows="rows"
           :columns="columns"
           :rows-per-page-options="[0]"
+          :table-row-class-fn="row => row._rowColor"
         >
           <template #top="scope">
             <slot name="top" v-bind="scope">
@@ -80,10 +81,26 @@ const columns = computed(() => {
 })
 
 const rows = computed(() => {
+  // 使用当前显示的第一列字段
+  const firstField = columns.value[0]?.field
+
+  let previousValue
+  let colorIndex = -1
+  let hasPrevious = false
+
   return props.data.map(row => {
+    // @ts-ignore
+    const currentValue = row[firstField]
+
+    if (!hasPrevious || currentValue !== previousValue) {
+      colorIndex = (colorIndex + 1) % 2
+      previousValue = currentValue
+      hasPrevious = true
+    }
     return {
       .../** @type {Object} */ (row),
-      _uid: uid()
+      _uid: uid(),
+      _rowColor: colorIndex === 1 ? 'bg-grey-4' : ''
     }
   })
 })
