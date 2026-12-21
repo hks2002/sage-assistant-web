@@ -2,7 +2,7 @@
 * @Author                : Robert Huang<56649783@qq.com>
 * @CreatedDate           : 2022-05-20 12:00:00
 * @LastEditors           : Robert Huang<56649783@qq.com>
-* @LastEditDate          : 2026-11-04 22:20:53
+* @LastEditDate          : 2026-12-21 15:55:59
 * @CopyRight             : Dedienne Aerospace China Zhuhai
 -->
 
@@ -76,6 +76,7 @@ const filterFn = (inputVal, done, abort) => {
     WithCSPN: withCSPN.value,
     WithOptionPN: withOptionPN.value,
     WithPNOG: withPNOG.value,
+    MatchMode: 'PLIKE',
     limit: 999
   }
 
