@@ -34,7 +34,7 @@
   <router-view />
 </template>
 
-<script setup vapor>
+<script setup>
 import { snakeCase } from 'lodash-es'
 import { storeToRefs } from 'pinia'
 import { watch } from 'vue'

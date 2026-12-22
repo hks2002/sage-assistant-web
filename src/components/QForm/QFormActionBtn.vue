@@ -35,7 +35,7 @@
   </q-card-actions>
 </template>
 
-<script setup vapor>
+<script setup>
 import { ref, inject } from 'vue'
 
 import { useUserInfoStore } from '@/stores/UserInfoStore'

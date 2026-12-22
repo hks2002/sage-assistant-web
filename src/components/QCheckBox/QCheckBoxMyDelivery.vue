@@ -10,7 +10,7 @@
   <q-checkbox v-model="myDelivery" dense :label="$t('S.MY_DELIVERY')" @update:model-value="changeDelivery" />
 </template>
 
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 import { ref } from 'vue'
 

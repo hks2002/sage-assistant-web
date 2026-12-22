@@ -52,7 +52,7 @@ Note: 'multiple' can't with 'fill-input', 'hide-selected'
   </q-select>
 </template>
 
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 import { ref } from 'vue'
 

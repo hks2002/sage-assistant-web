@@ -18,7 +18,7 @@
   </q-input>
 </template>
 
-<script setup vapor>
+<script setup>
 import { inject, ref } from 'vue'
 
 import { axiosGet } from '@/assets/axiosActions'

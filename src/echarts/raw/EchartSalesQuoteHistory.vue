@@ -10,7 +10,7 @@
   <base-echart :show-loading="showLoading" :e-chart-option="eChartOption" />
 </template>
 
-<script setup vapor>
+<script setup>
 import { uniq, map, groupBy, sumBy, get, forEach, shuffle } from 'lodash-es'
 import { onMounted, computed, ref, watch } from 'vue'
 

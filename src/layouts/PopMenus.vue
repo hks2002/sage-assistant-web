@@ -26,5 +26,5 @@
   </q-menu>
 </template>
 
-<script setup vapor></script>
+<script setup></script>
 <style lang="scss" scoped></style>

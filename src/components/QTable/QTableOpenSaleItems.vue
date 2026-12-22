@@ -461,7 +461,7 @@
   </q-table>
 </template>
 
-<script setup vapor>
+<script setup>
 import axios from 'axios'
 import { toLower } from 'lodash-es'
 import { date } from 'quasar'

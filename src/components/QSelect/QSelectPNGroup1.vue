@@ -21,7 +21,7 @@
     :label="$t('S.SEARCH_{TARGET}', { TARGET: $t('S.PN_GROUP1') })"
   />
 </template>
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 
 import { useLocaleStore } from '@/stores/LocaleStore'

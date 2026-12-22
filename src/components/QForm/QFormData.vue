@@ -83,7 +83,7 @@
   </q-form>
 </template>
 
-<script setup vapor>
+<script setup>
 import { loader } from '@guolao/vue-monaco-editor'
 import { VueMonacoEditor } from '@guolao/vue-monaco-editor'
 import { onMounted, provide, watch } from 'vue'

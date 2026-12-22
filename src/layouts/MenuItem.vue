@@ -70,7 +70,7 @@
   </q-item>
 </template>
 
-<script setup vapor>
+<script setup>
 import { useRouter } from "vue-router";
 
 /* eslint-disable */

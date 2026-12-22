@@ -13,7 +13,7 @@
   </div>
 </template>
 
-<script setup vapor>
+<script setup>
 const props = defineProps({
   label: {
     type: String,

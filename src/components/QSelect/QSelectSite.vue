@@ -21,7 +21,7 @@
   </q-select>
 </template>
 
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 import { onMounted, ref } from 'vue'
 

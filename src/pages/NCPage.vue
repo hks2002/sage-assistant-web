@@ -60,7 +60,7 @@
   </q-page>
 </template>
 
-<script setup vapor>
+<script setup>
 import { ref } from 'vue'
 
 import { useLayoutStore } from '@/stores/LayoutStore'

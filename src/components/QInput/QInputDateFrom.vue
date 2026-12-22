@@ -18,7 +18,7 @@
   </q-input>
 </template>
 
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 import { ref, inject } from 'vue'
 

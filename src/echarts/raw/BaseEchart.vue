@@ -16,7 +16,7 @@
   </q-card>
 </template>
 
-<script setup vapor>
+<script setup>
 import { cloneDeep } from 'lodash-es'
 import { uid } from 'quasar'
 import { onBeforeUnmount, onMounted, watch } from 'vue'

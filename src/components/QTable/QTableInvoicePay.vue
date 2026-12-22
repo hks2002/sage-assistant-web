@@ -31,7 +31,7 @@
   </q-inner-loading>
 </template>
 
-<script setup vapor>
+<script setup>
 import { toLower } from 'lodash-es'
 import { uid } from 'quasar'
 import { computed, inject, onMounted, ref, watch } from 'vue'

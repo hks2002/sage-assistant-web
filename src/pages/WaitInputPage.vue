@@ -10,6 +10,6 @@
   <WaitInputLottieVue />
 </template>
 
-<script setup vapor>
+<script setup>
 import WaitInputLottieVue from '@/components/Lottie/LottieWaitInput.vue'
 </script>

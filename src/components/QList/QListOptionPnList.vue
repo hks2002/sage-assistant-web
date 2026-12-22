@@ -29,7 +29,7 @@
   </q-list>
 </template>
 
-<script setup vapor>
+<script setup>
 import { onMounted, ref, watch } from 'vue'
 
 import { axiosGetData } from '@/assets/axiosActions'

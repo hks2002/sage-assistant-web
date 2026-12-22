@@ -9,7 +9,7 @@
 <template>
   <q-btn round aria-label="Menu" icon="format_indent_decrease" @click="layoutStore.toggleLeftDrawer()" />
 </template>
-<script setup vapor>
+<script setup>
 import { useLayoutStore } from '@/stores/LayoutStore'
 const layoutStore = useLayoutStore()
 </script>

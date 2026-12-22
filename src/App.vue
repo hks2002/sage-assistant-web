@@ -8,4 +8,4 @@
 <template>
   <router-view />
 </template>
-<script setup vapor></script>
+<script setup></script>

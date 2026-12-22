@@ -78,7 +78,7 @@
   </q-card>
 </template>
 
-<script setup vapor>
+<script setup>
 import { Notify } from 'quasar'
 import { onMounted, ref, watch } from 'vue'
 

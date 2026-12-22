@@ -52,7 +52,7 @@
   </q-markup-table>
 </template>
 
-<script setup vapor>
+<script setup>
 import { cloneDeep, forEach } from 'lodash-es'
 import { storeToRefs } from 'pinia'
 import { Dialog, Notify } from 'quasar'

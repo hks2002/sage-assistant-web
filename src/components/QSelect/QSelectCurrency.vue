@@ -14,7 +14,7 @@
     :options="['USD', 'EUR', 'RMB', 'HKD', 'SGD', 'AED', 'GBP', 'INR', 'MXN', 'MYR', 'QAR', 'SAR']"
   />
 </template>
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 
 import { useLocaleStore } from '@/stores/LocaleStore'

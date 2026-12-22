@@ -9,7 +9,7 @@
   <q-checkbox v-model="excludeHK" dense true-value="Y" false-value="N" :label="$t('S.EXCLUDE_HK')" />
 </template>
 
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 
 import { useLocaleStore } from '@/stores/LocaleStore'

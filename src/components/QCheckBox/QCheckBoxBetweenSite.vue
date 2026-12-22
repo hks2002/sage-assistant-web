@@ -19,7 +19,7 @@
   />
 </template>
 
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 
 import { useLocaleStore } from '@/stores/LocaleStore'

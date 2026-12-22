@@ -38,7 +38,7 @@
   </q-form>
 </template>
 
-<script setup vapor>
+<script setup>
 import { onMounted, provide } from 'vue'
 
 import { useForm } from '@/assets/useForm'

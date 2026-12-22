@@ -36,7 +36,7 @@
   </div>
 </template>
 
-<script setup vapor>
+<script setup>
 import { computed } from 'vue'
 
 import { usePurchaseOrderSearch } from '@/assets/usePurchaseOrderSearch'

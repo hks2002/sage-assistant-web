@@ -11,7 +11,7 @@
     <q-tooltip>{{ props.tooltip }}</q-tooltip>
   </q-btn>
 </template>
-<script setup vapor>
+<script setup>
 import { exportFile } from 'quasar'
 import { useQuasar } from 'quasar'
 const $q = useQuasar()

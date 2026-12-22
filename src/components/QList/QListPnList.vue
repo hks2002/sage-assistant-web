@@ -45,7 +45,7 @@
   </q-list>
 </template>
 
-<script setup vapor>
+<script setup>
 import { date } from 'quasar'
 import { onMounted, ref, watch } from 'vue'
 

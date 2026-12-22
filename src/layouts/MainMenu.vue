@@ -14,7 +14,7 @@
   </q-scroll-area>
 </template>
 
-<script setup vapor>
+<script setup>
 import { computed } from 'vue'
 
 import { t } from '@/i18n/i18n'

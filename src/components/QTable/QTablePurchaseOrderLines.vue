@@ -15,7 +15,7 @@
   />
 </template>
 
-<script setup vapor>
+<script setup>
 import { usePurchaseOrderSearch } from '@/assets/usePurchaseOrderSearch'
 
 import QTableColumn from '@/components/QTable/template/QTableWithColumn.vue'

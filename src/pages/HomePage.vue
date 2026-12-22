@@ -17,7 +17,7 @@
   </q-page>
 </template>
 
-<script setup vapor>
+<script setup>
 import { useLayoutStore } from '@/stores/LayoutStore'
 
 import LottiePlayerVue from '@/components/Lottie/LottiePlayer.vue'

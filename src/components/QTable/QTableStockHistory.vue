@@ -15,7 +15,7 @@
   />
 </template>
 
-<script setup vapor>
+<script setup>
 import { useStockHistorySearch } from '@/assets/useStockHistorySearch'
 
 import QTableColumn from '@/components/QTable/template/QTableWithColumn.vue'

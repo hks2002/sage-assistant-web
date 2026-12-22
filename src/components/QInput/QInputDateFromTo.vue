@@ -11,7 +11,7 @@
   <QInputDateTo />
 </template>
 
-<script setup vapor>
+<script setup>
 import QInputDateFrom from './QInputDateFrom.vue'
 import QInputDateTo from './QInputDateTo.vue'
 </script>

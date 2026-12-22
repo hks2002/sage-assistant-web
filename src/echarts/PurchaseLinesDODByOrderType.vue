@@ -54,7 +54,7 @@
   </template>
 </template>
 
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 

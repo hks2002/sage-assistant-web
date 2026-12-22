@@ -61,7 +61,7 @@
   </q-page>
 </template>
 
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 
 import { useLayoutStore } from '@/stores/LayoutStore'

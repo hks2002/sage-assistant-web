@@ -13,7 +13,7 @@
     </q-avatar>
   </q-btn>
 </template>
-<script setup vapor>
+<script setup>
 import { usePagesStore } from '@/stores/PagesStore'
 const pagesStore = usePagesStore()
 </script>

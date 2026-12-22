@@ -30,7 +30,7 @@
   </q-page>
 </template>
 
-<script setup vapor>
+<script setup>
 import LottiePlayer from '@/components/Lottie/LottiePlayer.vue'
 import QFormLogin from '@/components/QForm/QFormLogin.vue'
 import SelectLanguage from '@/components/QSelect/QSelectLanguage.vue'

@@ -10,7 +10,7 @@
   <LottieExceptionVue :ErrorCode="ErrorCode" />
 </template>
 
-<script setup vapor>
+<script setup>
 import LottieExceptionVue from '@/components/Lottie//LottieException.vue'
 
 /* eslint-disable */

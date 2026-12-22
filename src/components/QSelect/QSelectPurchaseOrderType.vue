@@ -14,7 +14,7 @@
     :label="$t('S.SEARCH_{TARGET}', { TARGET: $t('S.PURCHASE_ORDER_TYPE') })"
   />
 </template>
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 
 import { useLocaleStore } from '@/stores/LocaleStore'

@@ -158,7 +158,7 @@
   </q-page>
 </template>
 
-<script setup vapor>
+<script setup>
 import { ref } from 'vue'
 import { PdfViewer } from 'vue-pdfz'
 

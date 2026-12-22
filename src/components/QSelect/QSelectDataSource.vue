@@ -26,7 +26,7 @@
   </q-select>
 </template>
 
-<script setup vapor>
+<script setup>
 import { ref, onMounted, inject } from 'vue'
 
 import { axiosGetData } from '@/assets/axiosActions'

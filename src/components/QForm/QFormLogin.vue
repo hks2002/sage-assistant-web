@@ -61,7 +61,7 @@
   </q-form>
 </template>
 
-<script setup vapor>
+<script setup>
 import { useQuasar } from 'quasar'
 import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'

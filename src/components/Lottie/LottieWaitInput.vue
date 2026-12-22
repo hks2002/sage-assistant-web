@@ -9,6 +9,6 @@
   <LottiePlayer style="height: 800px" :animation-link="'json/waiting-input.json'" />
 </template>
 
-<script setup vapor>
+<script setup>
 import LottiePlayer from '@/components/Lottie/LottiePlayer.vue'
 </script>

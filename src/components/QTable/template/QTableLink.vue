@@ -107,7 +107,7 @@
   </q-table>
 </template>
 
-<script setup vapor>
+<script setup>
 import { computed, onMounted, watch } from 'vue'
 
 import { minLength } from '@/assets/rules'

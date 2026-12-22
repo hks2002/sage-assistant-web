@@ -9,7 +9,7 @@
   <LottiePlayer style="height: 800px" :animation-link="'json/' + ErrorCode + '.json'" />
 </template>
 
-<script setup vapor>
+<script setup>
 import LottiePlayer from '@/components/Lottie/LottiePlayer.vue'
 
 /* eslint-disable */

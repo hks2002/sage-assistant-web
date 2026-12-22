@@ -11,7 +11,7 @@
   </q-page>
 </template>
 
-<script setup vapor>
+<script setup>
 import { useLayoutStore } from '@/stores/LayoutStore'
 
 import QTableList from '@/components/QTable/template/QTableList.vue'

@@ -36,7 +36,7 @@
   </q-table>
 </template>
 
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 import { uid } from 'quasar'
 import { computed } from 'vue'

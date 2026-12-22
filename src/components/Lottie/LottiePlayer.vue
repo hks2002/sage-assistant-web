@@ -8,7 +8,7 @@
 <template>
   <div ref="lottieplayer" />
 </template>
-<script setup vapor>
+<script setup>
 import lottie from 'lottie-web'
 import { onMounted, ref } from 'vue'
 

@@ -10,7 +10,7 @@
   <q-checkbox v-model="salesOrderLineCloseFlag" dense :label="$t('S.CLOSE_STATUS')" />
 </template>
 
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 
 import { useLocaleStore } from '@/stores/LocaleStore'

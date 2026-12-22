@@ -35,7 +35,7 @@
   </q-btn-group>
 </template>
 
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 
 import { getDateRange } from '@/assets/dateUtils'

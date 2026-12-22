@@ -64,7 +64,7 @@
   </q-list>
 </template>
 
-<script setup vapor>
+<script setup>
 import { LocalStorage, date } from 'quasar'
 import { inject, onBeforeUnmount, ref } from 'vue'
 

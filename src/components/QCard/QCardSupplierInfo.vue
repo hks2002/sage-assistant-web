@@ -77,7 +77,7 @@
   </q-card>
 </template>
 
-<script setup vapor>
+<script setup>
 import { onMounted, ref, watch } from 'vue'
 
 import { axiosGet } from '@/assets/axiosActions'

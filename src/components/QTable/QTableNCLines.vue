@@ -15,7 +15,7 @@
   />
 </template>
 
-<script setup vapor>
+<script setup>
 import { useNCSearch } from '@/assets/useNCSearch'
 
 import QTableColumn from '@/components/QTable/template/QTableWithColumn.vue'

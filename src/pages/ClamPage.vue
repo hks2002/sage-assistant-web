@@ -19,7 +19,7 @@
   </q-page>
 </template>
 
-<script setup vapor>
+<script setup>
 import { useLayoutStore } from '@/stores/LayoutStore'
 
 import QBtnGroupDateRange from '@/components/QBtnGroup/QBtnGroupDateRange.vue'

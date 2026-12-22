@@ -21,7 +21,7 @@
     </template>
   </q-select>
 </template>
-<script setup vapor>
+<script setup>
 import { ref, inject } from 'vue'
 
 const model = defineModel()

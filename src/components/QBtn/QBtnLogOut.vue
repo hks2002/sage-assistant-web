@@ -11,7 +11,7 @@
     <q-tooltip>{{ $t('S.EXIT') }}</q-tooltip>
   </q-btn>
 </template>
-<script setup vapor>
+<script setup>
 import { useRouter } from 'vue-router'
 
 import { axiosPost } from '@/assets/axiosActions'

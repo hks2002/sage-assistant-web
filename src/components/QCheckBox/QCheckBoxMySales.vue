@@ -10,7 +10,7 @@
   <q-checkbox v-model="mySales" dense :label="$t('S.MY_SALES')" @update:model-value="changeModel" />
 </template>
 
-<script setup vapor>
+<script setup>
 import { storeToRefs } from 'pinia'
 import { ref } from 'vue'
 

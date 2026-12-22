@@ -42,7 +42,7 @@
   </q-dialog>
 </template>
 
-<script setup vapor>
+<script setup>
 import { uid, useDialogPluginComponent } from 'quasar'
 import { computed } from 'vue'
 
