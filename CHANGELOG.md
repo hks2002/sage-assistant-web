@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.1.0](https://github.com/hks2002/sage-assistant-web/compare/v2.0.0...v2.1.0) (2026-12-23)
+
+
+### Features
+
+* ✨ new DateInput ([a88a074](https://github.com/hks2002/sage-assistant-web/commit/a88a074a28419aeda83a9b385864b69566391d9f))
+* ✨Account Entry and Sage Tables ([6fb778b](https://github.com/hks2002/sage-assistant-web/commit/6fb778b40f14d57a1b27e42ad9c89df6b494e01d))
+* ✨fix the table dialog height issue ([2a31340](https://github.com/hks2002/sage-assistant-web/commit/2a313403708d5dc6c5319f0c46dfe00a300f86a0))
+* ✨No Vapor ([edcdd6d](https://github.com/hks2002/sage-assistant-web/commit/edcdd6d563f667e3ddced2024296bb3524d559c3))
+* ✨PN search using search mode ([3e8a4ff](https://github.com/hks2002/sage-assistant-web/commit/3e8a4ffed77899fc8543214668e2db1c50f87fb4))
+* ✨using q-table for echart data view ([c17848f](https://github.com/hks2002/sage-assistant-web/commit/c17848f6a966cd5383f1b275cc47cb5e54357b69))
+
+
+### Bug Fixes
+
+* 🐛fix echart quote field error ([afa4644](https://github.com/hks2002/sage-assistant-web/commit/afa464439c202fcd5387feb03fc85dbf7ebc2ab5))
+
 ## [2.0.0](https://github.com/hks2002/sage-assistant-web/compare/v1.1.0...v2.0.0) (2026-12-19)
 
 
