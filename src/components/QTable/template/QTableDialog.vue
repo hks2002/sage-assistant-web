@@ -2,7 +2,7 @@
 * @Author                : Robert Huang<56649783@qq.com>
 * @CreatedDate           : 2023-06-23 01:09:00
 * @LastEditors           : Robert Huang<56649783@qq.com>
-* @LastEditDate          : 2026-12-21 18:49:06
+* @LastEditDate          : 2026-12-23 10:26:23
 * @CopyRight             : Dedienne Aerospace China Zhuhai
 -->
 
@@ -22,7 +22,7 @@
           style="flex: 1 1 auto; min-height: 0; max-height: none"
           :rows="rows"
           :columns="columns"
-          :rows-per-page-options="[0]"
+          :rows-per-page-options="[200, 500, 0]"
           :table-row-class-fn="row => row._rowColor"
         >
           <template #top="scope">

@@ -2,7 +2,7 @@
  * @Author                : Robert Huang<56649783@qq.com>                      *
  * @CreatedDate           : NaN-NaN-NaN NaN:NaN:NaN                            *
  * @LastEditors           : Robert Huang<56649783@qq.com>                      *
- * @LastEditDate          : 2026-12-21 13:10:07                                *
+ * @LastEditDate          : 2026-12-23 21:01:12                                *
  * @CopyRight             : Dedienne Aerospace China Zhuhai                    *
  ******************************************************************************/
 import { acceptHMRUpdate, defineStore } from 'pinia'
@@ -82,7 +82,20 @@ export const useLocaleStore = defineStore('LocaleStore', {
     reNcCategory: 'ALL',
     ncCatCode: '',
     ncTypeCode: '',
-    qcCode: ''
+    qcCode: '',
+
+    accountEntryType: 'ALL',
+    accountEntryNO: 'ALL',
+    accountNO: 'ALL',
+    entryFiscalYear: '',
+    entryPeriod: '',
+    accountant: '',
+
+    sageDeveloper: '',
+    tableName: '',
+    tableTitle: '',
+    fieldName: '',
+    fieldTitle: ''
   }),
 
   getters: {

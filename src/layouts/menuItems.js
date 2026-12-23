@@ -2,7 +2,7 @@
  * @Author                : Robert Huang<56649783@qq.com>                      *
  * @CreatedDate           : 2026-07-14 23:16:32                                *
  * @LastEditors           : Robert Huang<56649783@qq.com>                      *
- * @LastEditDate          : 2026-11-25 11:08:00                                *
+ * @LastEditDate          : 2026-12-24 00:17:31                                *
  * @CopyRight             : Dedienne Aerospace China Zhuhai                    *
  ******************************************************************************/
 
@@ -129,24 +129,16 @@ export function createMenuItems(t) {
       name: 'Financial',
       title: t('S.FINANCIAL'),
       caption: '',
-      icon: 'fas fa-dollar-sign',
+      icon: 'img:imgs/dollar.svg',
       split: false,
-      enable: false,
+      enable: true,
       expansion: true,
       children: [
         {
-          name: 'Invoice Pay',
-          title: t('S.INVOICE_PAY'),
+          name: 'AccountEntryPage',
+          title: t('S.ACCOUNT_ENTRY'),
           caption: '',
-          icon: 'fas fa-dollar-sign',
-          split: false,
-          enable: true
-        },
-        {
-          name: 'Balance',
-          title: t('S.BALANCE'),
-          caption: '',
-          icon: 'fas fa-dollar-sign',
+          icon: 'img:imgs/dollar.svg',
           split: false,
           enable: true
         }
@@ -188,6 +180,14 @@ export function createMenuItems(t) {
       expansion: true,
       enable: true,
       children: [
+        {
+          name: 'SageTablePage',
+          title: t('S.SAGE_TABLE'),
+          caption: '',
+          icon: 'img:imgs/data.svg',
+          split: false,
+          enable: true
+        },
         {
           name: 'DataPage',
           title: t('S.DATA'),
